@@ -39,7 +39,7 @@ header p{color:#cfd8e2;margin:8px 0 0;max-width:560px}
 .count{text-align:right}
 .count b{display:block;font:700 clamp(40px,8vw,64px)/1 Fraunces,serif;color:var(--acc2)}
 .count span{color:#cfd8e2;font-size:14px}
-.setup[hidden]{display:none}.setup{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.setup[hidden]{display:none}.setup{margin-top:18px}.setup summary{cursor:pointer;color:#cfd8e2;font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}.setup summary::-webkit-details-marker{display:none}.setup summary::before{content:"\270E";font-size:13px}.setup[open] summary{margin-bottom:10px}.setupIn{display:flex;flex-wrap:wrap;gap:12px}
 .setup label{font-size:13px;color:#cfd8e2;display:grid;gap:4px}
 .setup input{font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid #2a4a69;background:#0b2741;color:#FBF6EF;min-height:44px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -90,25 +90,92 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
 footer{background:var(--navy);color:#cfd8e2;font-size:14px}
 footer a{color:var(--acc2)}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.kicker{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px}
+header{position:relative;overflow:hidden;isolation:isolate}
+header .hero{position:absolute;inset:0;z-index:-1;margin:0}
+header .hero img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;transform:scale(1.07);animation:kb 16s ease-out forwards}
+header .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,49,.15) 0%,rgba(6,28,49,.45) 45%,rgba(6,28,49,.94) 100%)}
+header.has-hero{padding-top:clamp(150px,30vh,300px)}
+header.has-hero p{color:#e4eaf0}
+@keyframes kb{to{transform:scale(1)}}
+.galBand{padding-bottom:clamp(18px,3vw,32px)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:4px max(5vw,16px) 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:min(74vw,300px);aspect-ratio:4/5;margin:0;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:56px 16px 16px;color:#FBF6EF;background:linear-gradient(transparent,rgba(6,28,49,.88))}
+.gal figcaption b{display:block;font:600 20px/1.15 Fraunces,Georgia,serif}
+.gal figcaption span{display:block;font-size:13px;color:#d5dde6;margin-top:4px}
+.galHint{font-size:13px;color:var(--mute);margin:0 max(5vw,16px)}
+.day .ph{margin:12px 0 4px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-width:620px;background:var(--line)}
+.day .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.night{position:relative;isolation:isolate;overflow:hidden;color:#FBF6EF;min-height:min(78vh,560px);display:grid;align-items:end}
+.night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.night::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,28,49,0) 30%,rgba(6,28,49,.85) 100%)}
+.night h2{font-size:clamp(30px,5vw,46px);color:#FBF6EF}
+.night p{color:#d5dde6;max-width:520px;margin:8px 0 0}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){header .hero img{animation:none;transform:none}.rv{opacity:1;transform:none;transition:none}.gal img{transition:none}}
 @media(max-width:600px){.count{text-align:left}.day{grid-template-columns:52px minmax(0,1fr)}.day .n{font-size:22px}}
+
+/* vluchtgegevens-vragenlijst */
+.ffBtn{margin-top:10px;background:var(--acc);color:#fff;border-color:var(--acc);font-size:14px;min-height:40px}
+.ffDone{display:inline-block;margin-top:8px;font:600 12px Inter,sans-serif;color:var(--acc)}
+#ff{position:fixed;inset:0;z-index:50;background:var(--navy);color:#FBF6EF;display:flex;flex-direction:column}
+#ff[hidden]{display:none}
+#ff .ffTop{display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(5vw,16px) 10px}
+#ff .ffTop b{font:600 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);flex:1}
+#ff .ffX{background:transparent;color:#FBF6EF;border:1px solid rgba(251,246,239,.25);min-height:38px;padding:0 12px}
+#ff .ffBar{height:3px;background:rgba(251,246,239,.15);margin:0 max(5vw,16px)}
+#ff .ffBar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#ff .ffBody{flex:1;overflow:auto;display:flex;padding:24px max(5vw,16px)}
+#ff .ffIn{max-width:560px;width:100%;margin:auto;animation:ffIn .35s ease}
+@keyframes ffIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#ff .ffSec{font:600 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px}
+#ff h2{font:italic 400 clamp(26px,6vw,38px)/1.15 Fraunces,Georgia,serif;color:#FBF6EF;margin:0 0 10px}
+#ff .ffHelp{color:#a9b6c3;font-size:14px;margin:0 0 18px}
+#ff .ffHelp a{color:var(--acc2)}
+#ff input,#ff textarea{width:100%;font:500 20px Inter,sans-serif;color:#FBF6EF;background:transparent;border:0;border-bottom:2px solid rgba(251,246,239,.35);padding:10px 2px;border-radius:0;outline:none}
+#ff input:focus,#ff textarea:focus{border-color:var(--acc)}
+#ff textarea{min-height:110px;font-size:17px;resize:vertical}
+#ff input::placeholder,#ff textarea::placeholder{color:rgba(251,246,239,.35)}
+#ff input[type=date],#ff input[type=time]{color-scheme:dark}
+#ff .ffErr{color:#F28F52;font-size:13px;min-height:20px;margin-top:8px}
+#ff .ffNav{display:flex;gap:10px;margin-top:22px;align-items:center;flex-wrap:wrap}
+#ff .ffNext{background:var(--acc);border-color:var(--acc);color:#fff;padding:0 22px}
+#ff .ffBack{background:transparent;color:#FBF6EF;border-color:rgba(251,246,239,.25)}
+#ff .ffHint{color:rgba(251,246,239,.45);font-size:12px;margin-left:auto}
+#ff .ffOpts{display:grid;gap:10px}
+#ff .ffOpt{text-align:left;background:rgba(251,246,239,.06);color:#FBF6EF;border:1px solid rgba(251,246,239,.25);min-height:52px;font-size:17px}
+#ff .ffOpt.on{border-color:var(--acc);background:rgba(222,106,48,.18)}
+#ff .ffRev{display:grid;gap:8px;margin:6px 0 4px}
+#ff .ffRev button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;background:rgba(251,246,239,.06);color:#FBF6EF;border:1px solid rgba(251,246,239,.15);padding:10px 14px;height:auto}
+#ff .ffRev small{grid-column:1/-1;color:#a9b6c3;font:500 12px Inter,sans-serif}
+#ff .ffRev span{font-weight:500}
+#ff .ffRev em{font-style:normal;color:var(--acc2);font-size:12px;align-self:center}
+#ff .ffRevH{font:600 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);margin:14px 0 2px}
 </style>
 </head>
 <body>
-<header class="band">
+<header class="band" id="top">
+ <figure class="hero" id="hero" hidden><img id="heroImg" alt="" fetchpriority="high"></figure>
  <div class="wrap">
   <div class="top">
    <div>
+    <p class="kicker" id="kicker" hidden></p>
     <h1 id="hello">Mijn Cold Ember-reis</h1>
     <p id="sub"></p>
    </div>
    <div class="meters"><div class="ring" id="ringWrap" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#1d3a57" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#F28F52" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/></svg><div class="ringTxt"><b id="pct">0%</b><span>klaar voor vertrek</span></div></div>
 <div class="count"><b id="days">–</b><span id="daysLbl">dagen tot vertrek</span></div></div>
   </div>
-  <div class="setup" id="setup">
+  <details class="setup" id="setup"><summary>Naam of reis wijzigen</summary><div class="setupIn">
    <label>Jouw voornaam<input id="name" autocomplete="given-name" placeholder="Bijv. Sanne"></label>
    <label>Reiscode<input id="code" autocapitalize="characters" placeholder="Bijv. MANG0705"></label>
    <button id="other" type="button" style="align-self:end;background:#0b2741;color:#FBF6EF;border-color:#2a4a69">Andere reis</button>
-  </div>
+  </div></details>
  </div>
 </header>
 <section class="band" id="gate" hidden><div class="wrap" style="max-width:520px">
@@ -118,9 +185,17 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radi
  <p id="gateErr" class="note" style="color:var(--acc)"></p>
 </div></section>
 <div id="tripView">
-<nav><div class="scroll"><a href="#tijdlijn">Tijdlijn</a><a href="#todo">To-do's</a><a href="#programma">Programma</a><a href="#paklijst">Paklijst</a><a href="#app">Als app</a></div></nav>
+<nav><div class="scroll"><a href="#zien" id="navZien" hidden>Wat je ziet</a><a href="#tijdlijn">Tijdlijn</a><a href="#todo">To-do's</a><a href="#programma">Programma</a><a href="#paklijst">Paklijst</a><a href="#app">Als app</a></div></nav>
 
 <main>
+<section class="band galBand" id="zien" hidden><div class="wrap">
+ <h2>Wat je gaat zien</h2>
+ <p class="lead" id="galLead"></p>
+</div>
+ <div class="gal" id="gal"></div>
+ <p class="galHint" aria-hidden="true">Swipe voor meer →</p>
+</section>
+
 <section class="band" id="tijdlijn"><div class="wrap">
  <h2>Van boeking tot thuiskomst</h2>
  <p class="lead">Het oranje pijltje laat zien waar je nu bent.</p>
@@ -134,7 +209,7 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radi
   <section><h3>iPhone (Safari)</h3><p style="margin:0">1. Open deze pagina in Safari.<br>2. Tik onderin op het deelknopje (vierkant met pijl omhoog).<br>3. Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</p></section>
   <section><h3>Android (Chrome)</h3><p style="margin:0">1. Open deze pagina in Chrome.<br>2. Tik rechtsboven op de drie puntjes.<br>3. Kies <b>Toevoegen aan startscherm</b> (of <b>App installeren</b>).</p></section>
  </div>
- <p class="note">Je vinkjes worden bewaard op je telefoon. Gebruik daarom steeds dezelfde telefoon en browser.</p>
+ <p class="note">Je reiscode zit in de link, dus de app opent altijd op jouw reis. Je vinkjes worden op je telefoon bewaard. Vink daarom steeds af in de app op je beginscherm: op een iPhone onthoudt Safari ze apart.</p>
 </div></section>
 
 <section class="band" id="todo" style="background:color-mix(in srgb,var(--line) 35%,transparent)"><div class="wrap">
@@ -150,6 +225,8 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radi
  <div class="days" id="prog"></div>
 </div></section>
 
+<section class="night" id="night" hidden><img id="nightImg" alt="" loading="lazy" decoding="async"><div class="band" style="width:100%"><div class="wrap"><p class="kicker" id="nightKick"></p><h2 id="nightT"></h2><p id="nightP"></p></div></div></section>
+
 <section class="band" id="paklijst" style="background:color-mix(in srgb,var(--line) 35%,transparent)"><div class="wrap">
  <h2>Paklijst</h2>
  <p class="lead"><span id="packCount">0</span> van <span id="packTotal">0</span> spullen verzameld. <span id="packNote"></span></p>
@@ -163,6 +240,7 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radi
  Vragen? Mail <b>info@coldember.com</b> of bel/app <b>+31 6 44 63 47 44</b>. Liever even bellen met video: <a href="https://calendly.com/jordy-coldember/30min">plan 15 minuten in</a>.<br>Tot bij het vuur! — Team Cold Ember
 </div></footer>
 
+<div id="ff" hidden role="dialog" aria-modal="true" aria-label="Vluchtgegevens"><div class="ffTop"><b id="ffTitle">Vlucht &amp; verzekering</b><button class="ffX" id="ffClose" type="button">Sluiten</button></div><div class="ffBar"><i id="ffBarI"></i></div><div class="ffBody"><div class="ffIn" id="ffStep"></div></div></div>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,7 +249,19 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const today=new Date();today.setHours(0,0,0,0);
 
 const TRIPS={
-MANG0705:{name:'Mangystau',sub:'De Mars-expeditie · 4x4 door West-Kazachstan · 9 dagen (7–15 mei), waarvan 8 in Kazachstan.',dep:'2027-05-07',len:9,progLead:'Dag voor dag. De route bouwt op naar steeds indrukwekkender landschappen; de gids past hem aan op het weer en het licht.',packNote:'Je slaapzak krijg je van ons. Je tas gaat mee in de 4x4. Overdag heb je alleen een dagrugzak nodig voor korte wandelingen.',
+MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=UzBgTP-RJkGbEoBTQgJVUFqGTWC7FspItX6BhqHNez1URTA3SFQyQjZPQlZSVzlTUktBRDJCNkdOTC4u',webhook:'https://hook.eu1.make.com/ogi3voq2mxkj2y2o2hmlnkg7ydga7rax',arr:'SCO',retDep:'SCO'},sub:'De Mars-expeditie · 4x4 door West-Kazachstan · 9 dagen (7–15 mei), waarvan 8 in Kazachstan.',dep:'2027-05-07',len:9,progLead:'Dag voor dag. De route bouwt op naar steeds indrukwekkender landschappen; de gids past hem aan op het weer en het licht.',packNote:'Je slaapzak krijg je van ons. Je tas gaat mee in de 4x4. Overdag heb je alleen een dagrugzak nodig voor korte wandelingen.',
+ kicker:'Kazachstan \u00b7 Op de bodem van een oeroude oceaan',
+ hero:'img/mang-hero.jpg',heroPos:'72% 55%',
+ galLead:'Per 4x4 en te voet door een landschap dat niet van deze planeet lijkt. Dit staat je te wachten.',
+ gallery:[
+  ['img/mang-sherkala.jpg','Sherkala','De Leeuwenrots, een eenzame tafelberg op de steppe','50% 50%'],
+  ['img/mang-airaqty.jpg','Airaqty','De Vallei van de Kastelen bij zonsondergang','38% 50%'],
+  ['img/mang-4x4.jpg','Per 4x4','Over de bodem van een oeroude oceaan','45% 50%'],
+  ['img/mang-bozzhyra.jpg','Bozzhyra','Witte kliffen tot aan de horizon','68% 50%'],
+  ['img/mang-drakenkam.jpg','De Drakenkam','Het hoogtepunt van de reis','45% 50%'],
+  ['img/mang-uitzicht.jpg','Wachten op het licht','We stoppen als het op z\u2019n mooist is','55% 50%']
+ ],
+ night:{img:'img/mang-melkweg.jpg',k:'Vier nachten wildkamperen',t:'Slapen onder de Melkweg',p:'Je eigen tent en veldbed, kilometers van elke lichtbron. Als het weer meezit, zie je de Melkweg recht boven het kamp.'},
  MILES:[
  {o:null,t:'Boeking en aanbetaling',p:'Je plek is vastgelegd. De groep is compleet!',i:'✓'},
  {o:null,t:'Welkomstmail',p:'Direct na je boeking ontvang je onze welkomstmail.',i:'✉'},
@@ -185,13 +275,13 @@ MANG0705:{name:'Mangystau',sub:'De Mars-expeditie · 4x4 door West-Kazachstan ·
  {o:-7,t:'Laatste praktische mail',p:'Ontmoetingspunt, noodnummer en het weer.',i:'📄'},
  {o:-2,t:'Tot overmorgen!',p:'Laatste bericht van je reisleider in de WhatsApp-groep.',i:'💬'},
  {o:0,t:'Vertrek naar Aktau',p:'Je vliegt naar Aktau, wordt opgehaald op het vliegveld en naar het hotel gebracht.',i:'✈'},
- {o:7,t:'Bozzhyra en Dragon\u2019s Crest',p:'De climax van de expeditie: witte kliffen tot aan de horizon.',i:'▲'},
+ {o:7,t:'Bozzhyra en de Drakenkam',p:'De climax van de expeditie: witte kliffen tot aan de horizon.',i:'▲'},
  {o:8,t:'Terugvlucht en thuiskomst',p:'Met zand in je schoenen en een stempel in je paspoort.',i:'⌂'}
 ],
  TODO:[
  {id:'form',t:'Vragenlijst invullen',s:'Je ontvangt de link per mail zodra het vertrek bevestigd is.',o:-35},
  {id:'pass',t:'Paspoort checken',s:'Minimaal 6 maanden geldig na terugkomst. Een visum is voor deze reis niet nodig.',o:-120},
- {id:'flight',t:'Vlucht boeken naar Aktau',s:'Heenvlucht op 7 mei naar Aktau, meestal via Istanbul. Terugvlucht op 15 mei in de ochtend (je wordt in de nacht van 14 op 15 mei opgehaald). Stuur ons je vluchtgegevens.',o:-120},
+ {id:'flight',t:'Vlucht boeken en gegevens doorgeven',s:'Heenvlucht op 7 mei naar Aktau, meestal via Istanbul. Terugvlucht op 15 mei in de ochtend (je wordt in de nacht van 14 op 15 mei opgehaald). Geboekt? Vul hieronder je vlucht- en verzekeringsgegevens in.',o:-120},
  {id:'ins',t:'Reisverzekering geregeld',s:'Check dat je polis een afgelegen bestemming en eventuele repatriëring dekt.',o:-90},
  {id:'vac',t:'Vaccinaties checken',s:'Laat je bij de GGD of je huisarts adviseren of je iets nodig hebt voor Kazachstan.',o:-56},
  {id:'sun',t:'Goede zonnebril met polariserende glazen',s:'De zon brandt en reflecteert fel in de woestijn.',o:-21},
@@ -202,12 +292,12 @@ MANG0705:{name:'Mangystau',sub:'De Mars-expeditie · 4x4 door West-Kazachstan ·
  DAYS:[
  ['Vertrek en aankomst','Je vliegt naar Aktau, meestal met een overstap in Istanbul. We halen je op van het vliegveld en brengen je naar het hotel om bij te komen.','vliegdag'],
  ['Kennismaken met Aktau','Korte wandeling langs de kust tussen rotsen en strand, en samen dineren als voorbereiding op de wildernis.',''],
- ['Vallei van de stenen bollen','Naar Torysh, de Vallei van de Stenen Bollen. \u2019s Avonds zetten we voor het eerst ons basiskamp op.','4x4 · eerste nacht wildkamperen'],
- ['Vallei van de kastelen','Sherkala, het Leeuwenfort, en de bizarre formaties van Airaqty te voet. Kamp in de Vallei van de Kastelen.',''],
+ ['Vallei van de stenen bollen','Naar Torysh, de Vallei van de Stenen Bollen. \u2019s Avonds zetten we voor het eerst ons basiskamp op.','4x4 · eerste nacht wildkamperen','img/mang-4x4.jpg'],
+ ['Vallei van de kastelen','Sherkala, het Leeuwenfort, en de bizarre formaties van Airaqty te voet. Kamp in de Vallei van de Kastelen.','','img/mang-airaqty.jpg'],
  ['De kleuren van Tiramisu','Voorraden aanvullen en verder naar de gelaagde bergen van Tiramisu: oker, wit en roze.',''],
- ['Bozzhyra: de machtige pilaren','Wandeling door een canyon, dan naar Bokty en \u2019s avonds Azu Tisteri, de Tanden van de Draak.',''],
- ['Bozzhyra: Mars op aarde','Langs de rand van de klif naar een uitzichtpunt over Bozzhyra: witte zuilen en eindeloze plateaus.',''],
- ['De draak','Dragon\u2019s Crest, een pas met vier uitkijkpunten, en dan terug naar de bewoonde wereld en het hotel.','climax'],
+ ['Bozzhyra: de machtige pilaren','Wandeling door een canyon, dan naar Bokty en \u2019s avonds Azu Tisteri, de Tanden van de Draak.','','img/mang-pilaren.jpg'],
+ ['Bozzhyra: Mars op aarde','Langs de rand van de klif naar een uitzichtpunt over Bozzhyra: witte zuilen en eindeloze plateaus.','','img/mang-bozzhyra.jpg'],
+ ['De Drakenkam','Een pas met vier uitkijkpunten over Bozzhyra, en dan terug naar de bewoonde wereld en het hotel.','hoogtepunt','img/mang-drakenkam.jpg'],
  ['De terugvlucht','In de nacht word je opgehaald bij het hotel; \u2019s ochtends vlieg je naar huis.','vliegdag']
 ],
  PACK:{
@@ -279,8 +369,24 @@ function openTrip(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  document.getElementById('gate').hidden=true;document.getElementById('tripView').hidden=false;document.getElementById('setup').hidden=false;
  document.getElementById('sub').textContent=T.sub+' Hier zie je waar je staat, wat je al hoort te hebben ontvangen en wat je nog moet regelen.';
  document.getElementById('progLead').textContent=T.progLead;document.getElementById('packNote').textContent=T.packNote;
- render();return true}
-function showGate(){document.getElementById('gate').hidden=false;document.getElementById('tripView').hidden=true;document.getElementById('setup').hidden=true;document.getElementById('sub').textContent='Jouw persoonlijke reispagina.';document.getElementById('days').textContent='';document.getElementById('daysLbl').textContent='';document.getElementById('hello').textContent='Mijn Cold Ember-reis';document.getElementById('ringWrap').hidden=true}
+ try{const u=new URL(location.href);if(u.searchParams.get('code')!==c){u.searchParams.set('code',c);history.replaceState(null,'',u)}}catch(e){}
+ applyLook();render();if(!nameIn.value.trim())document.getElementById('setup').open=true;return true}
+const $=id=>document.getElementById(id);
+function applyLook(){
+ const hasHero=!!(T&&T.hero);$('hero').hidden=!hasHero;$('top').classList.toggle('has-hero',hasHero);
+ if(hasHero){$('heroImg').src=T.hero;$('heroImg').style.objectPosition=T.heroPos||'50% 60%'}else{$('heroImg').removeAttribute('src')}
+ $('kicker').hidden=!(T&&T.kicker);$('kicker').textContent=(T&&T.kicker)||'';
+ const g=(T&&T.gallery)||[];$('zien').hidden=!g.length;$('navZien').hidden=!g.length;$('galLead').textContent=(T&&T.galLead)||'';
+ $('gal').innerHTML=g.map(x=>'<figure class="rv"><img src="'+esc(x[0])+'" alt="'+esc(x[1]+': '+x[2])+'" loading="lazy" decoding="async" style="object-position:'+esc(x[3]||'50% 50%')+'"><figcaption><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></figcaption></figure>').join('');
+ const nt=T&&T.night;$('night').hidden=!nt;
+ if(nt){$('nightImg').src=nt.img;$('nightKick').textContent=nt.k;$('nightT').textContent=nt.t;$('nightP').textContent=nt.p}
+ reveal()}
+let io=null;
+function reveal(){const els=document.querySelectorAll('.rv:not(.in)');
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+ if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(e=>io.observe(e))}
+function showGate(){try{const u=new URL(location.href);if(u.searchParams.has('code')){u.searchParams.delete('code');history.replaceState(null,'',u)}}catch(e){}document.getElementById('gate').hidden=false;document.getElementById('tripView').hidden=true;document.getElementById('setup').hidden=true;document.getElementById('sub').textContent='Jouw persoonlijke reispagina.';document.getElementById('days').textContent='';document.getElementById('daysLbl').textContent='';document.getElementById('hello').textContent='Mijn Cold Ember-reis';document.getElementById('ringWrap').hidden=true;document.getElementById('hero').hidden=true;document.getElementById('top').classList.remove('has-hero');document.getElementById('kicker').hidden=true}
 function render(){
  const dep=new Date(depIn.value+'T00:00:00');const ok=!isNaN(dep);
  const n=nameIn.value.trim();
@@ -306,14 +412,14 @@ function render(){
  // to-do's
  const c=document.getElementById('checks');
  c.innerHTML=TODO.map(x=>{const due=ok?add(dep,x.o):null;const late=due&&due<today&&!done[x.id];
-  return '<label class="check'+(done[x.id]?' on':'')+'"><input type="checkbox" data-id="'+x.id+'"'+(done[x.id]?' checked':'')+'><span><b>'+esc(x.t)+(late?'<span class="tag">nu doen</span>':'')+'</b><small>'+esc(x.s)+(due?' · uiterlijk '+fmt(due):'')+'</small></span></label>'}).join('');
+  return '<label class="check'+(done[x.id]?' on':'')+'"><input type="checkbox" data-id="'+x.id+'"'+(done[x.id]?' checked':'')+'><span><b>'+esc(x.t)+(late?'<span class="tag">nu doen</span>':'')+'</b><small>'+esc(x.s)+(due?' · uiterlijk '+fmt(due):'')+'</small>'+(x.id==='flight'&&T.flightForm?(G.get(code+'-flight',{}).sent?'<span class="ffDone">✓ Vluchtgegevens verstuurd</span><br><button type="button" class="ffBtn">Bekijk of wijzig</button>':'<button type="button" class="ffBtn">Vul je vluchtgegevens in</button>'):'')+'</span></label>'}).join('');
  const nd=TODO.filter(x=>done[x.id]).length;
  document.getElementById('bar').style.width=(nd/TODO.length*100)+'%';
  document.getElementById('todoLead').textContent=nd===TODO.length?'Alles geregeld. Jij bent er klaar voor!':Math.round(nd/TODO.length*100)+'% · '+nd+' van '+TODO.length+' geregeld. Vink af wat je gedaan hebt.';
 
  // programma
  document.getElementById('prog').innerHTML=DAYS.map((x,i)=>{const d=ok?add(dep,i):null;const isToday=d&&d.getTime()===today.getTime();
-  return '<div class="day'+(isToday?' today-day':'')+'"><div><div class="n">'+(i+1)+'</div>'+(d?'<div class="d">'+d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+'</div>':'')+'</div><div><h3>'+esc(x[0])+'</h3>'+(x[2]?'<div class="alt">'+esc(x[2])+'</div>':'')+'<p>'+esc(x[1])+'</p></div></div>'}).join('');
+  return '<div class="day'+(isToday?' today-day':'')+'"><div><div class="n">'+(i+1)+'</div>'+(d?'<div class="d">'+d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+'</div>':'')+'</div><div><h3>'+esc(x[0])+'</h3>'+(x[2]?'<div class="alt">'+esc(x[2])+'</div>':'')+'<p>'+esc(x[1])+'</p>'+(x[3]?'<div class="ph"><img src="'+esc(x[3])+'" alt="'+esc(x[0])+'" loading="lazy" decoding="async"></div>':'')+'</div></div>'}).join('');
 
  // paklijst
  let tot=0,got=0;
@@ -333,7 +439,74 @@ document.getElementById('checks').addEventListener('change',e=>{const id=e.targe
 document.getElementById('pack').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;packed[k]=e.target.checked;G.set(code+'-pack',packed);render()});
 const rb=document.getElementById('reset');
 rb.addEventListener('click',()=>{if(rb.dataset.sure){done={};packed={};G.set(code+'-todo',done);G.set(code+'-pack',packed);rb.textContent='Alles leegmaken';delete rb.dataset.sure;render()}else{rb.dataset.sure='1';rb.textContent='Zeker weten? Klik nog een keer'}});
-if(!openTrip(G.get('code','')))showGate();
+
+// ---------- vragenlijst vluchtgegevens & verzekering ----------
+const IATA='Gebruik de drieletterige code (bijv. AMS, IST). Weet je hem niet? Zoek hem op via de <a href="https://www.iata.org/en/publications/directories/code-search/" target="_blank" rel="noopener">IATA Airport Code Search</a>.';
+const FFQ=[
+ {sec:'Jouw gegevens',k:'name',q:'Wat is je volledige naam?',h:'Zoals hij in je paspoort staat.',t:'text',ph:'Voor- en achternaam',req:1},
+ {sec:'Heenreis',k:'outAir',q:'Met welke maatschappij(en) vlieg je heen?',h:'Meerdere? Zet er een komma tussen.',t:'text',ph:'Bijv. Turkish Airlines',req:1},
+ {sec:'Heenreis',k:'outFrom',q:'Vanaf welk vliegveld vertrek je?',h:IATA,t:'iata',ph:'AMS',req:1},
+ {sec:'Heenreis',k:'outVia',q:'Heb je een overstap? Zo ja, waar?',h:'Codes in de volgorde van je reis, bijv. IST. Geen overstap? Vul “Nee” in.',t:'text',ph:'IST of Nee',req:1},
+ {sec:'Heenreis',k:'outTo',q:'Op welk vliegveld kom je aan?',h:IATA,t:'iata',ph:'SCO',req:1,def:'arr'},
+ {sec:'Heenreis',k:'outDate',q:'Op welke datum land je?',h:'De lokale aankomstdatum op je laatste vliegveld.',t:'date',req:1},
+ {sec:'Heenreis',k:'outTime',q:'Hoe laat land je?',h:'Lokale tijd, 24-uursnotatie.',t:'time',req:1},
+ {sec:'Terugreis',k:'retAir',q:'Met welke maatschappij(en) vlieg je terug?',h:'Meerdere? Zet er een komma tussen.',t:'text',ph:'Bijv. Turkish Airlines',req:1},
+ {sec:'Terugreis',k:'retFrom',q:'Vanaf welk vliegveld vlieg je terug?',h:IATA,t:'iata',ph:'SCO',req:1,def:'retDep'},
+ {sec:'Terugreis',k:'retDate',q:'Op welke datum vertrek je?',h:'De lokale vertrekdatum op je eerste vliegveld.',t:'date',req:1},
+ {sec:'Terugreis',k:'retTime',q:'Hoe laat vertrekt je vlucht?',h:'Lokale tijd, 24-uursnotatie.',t:'time',req:1},
+ {sec:'Terugreis',k:'retVia',q:'Heb je een overstap? Zo ja, waar?',h:'Codes in de volgorde van je reis. Geen overstap? Vul “Nee” in.',t:'text',ph:'IST of Nee',req:1},
+ {sec:'Terugreis',k:'retTo',q:'Op welk vliegveld kom je thuis aan?',h:IATA,t:'iata',ph:'AMS',req:1},
+ {sec:'Verzekering',k:'insOk',q:'Heb je al een reis- en noodverzekering voor deze reis?',h:'Die moet de activiteiten van de expeditie dekken, plus spoedeisende medische hulp, evacuatie en repatriëring.',t:'choice',opts:['Ja','Nee, nog niet'],req:1},
+ {sec:'Verzekering',k:'insName',q:'Bij welke verzekeraar zit je?',h:'De maatschappij van je reis- en noodverzekering.',t:'text',ph:'Bijv. Allianz',req:1,if:a=>a.insOk==='Ja'},
+ {sec:'Verzekering',k:'insTel',q:'Wat is het 24/7 alarmnummer van je verzekeraar?',h:'Het internationale nummer, beginnend met + en de landcode. Staat meestal op je verzekeringspas of in de app van je verzekeraar.',t:'tel',ph:'+31 ...',req:1,idk:1,if:a=>a.insOk==='Ja'},
+ {sec:'Tot slot',k:'note',q:'Wil je nog iets kwijt?',h:'Heb je je verzekering nog niet geregeld? Laat het ons weten zodra dat wel zo is. Je kunt hier ook iets anders delen.',t:'area',ph:'Optioneel',req:0}
+];
+let ffA={},ffI=0,ffSent=null;
+const ffKey=()=>code+'-flight';
+function ffList(){return FFQ.filter(q=>!q.if||q.if(ffA))}
+function ffOpen(){const F=T.flightForm;if(!F)return;const st=G.get(ffKey(),{});ffA=st.a||{};ffSent=st.sent||null;
+ if(!ffA.name){const n=G.get('name','');if(n)ffA.name=n}
+ FFQ.forEach(q=>{if(q.def&&!ffA[q.k]&&F[q.def])ffA[q.k]=F[q.def]});
+ ffI=ffSent?ffList().length:Math.min(st.i||0,ffList().length);document.getElementById('ff').hidden=false;document.body.style.overflow='hidden';ffShow()}
+function ffSave(){G.set(ffKey(),{a:ffA,i:ffI,sent:ffSent})}
+function ffClose(){ffSave();document.getElementById('ff').hidden=true;document.body.style.overflow='';render()}
+function ffVal(q,v){v=String(v||'').trim();if(!q.req&&!v)return '';if(!v)return 'Vul dit even in om verder te gaan.';
+ if(q.t==='iata'&&!/^[A-Za-z]{3}$/.test(v))return 'Gebruik precies drie letters, bijv. AMS.';
+ if(q.t==='time'&&!/^\d{1,2}:\d{2}$/.test(v))return 'Gebruik de notatie uu:mm, bijv. 14:30.';
+ if(q.t==='tel'&&v!=='Weet ik niet'&&!/^\+[\d\s()-]{6,}$/.test(v))return 'Begin met + en de landcode, bijv. +31 20 ...';return ''}
+function ffShow(){const L=ffList();const box=document.getElementById('ffStep');box.parentNode.scrollTop=0;document.getElementById('ffBarI').style.width=Math.min(100,ffI/L.length*100)+'%';
+ if(ffI>=L.length)return ffReview();
+ const q=L[ffI],v=ffA[q.k]||'';let inp='';
+ if(q.t==='choice')inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt'+(v===o?' on':'')+'" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
+ else if(q.t==='area')inp='<textarea id="ffV" placeholder="'+esc(q.ph||'')+'">'+esc(v)+'</textarea>';
+ else inp='<input id="ffV" '+(q.t==='date'?'type="date"':q.t==='time'?'type="time"':q.t==='tel'?'type="tel" inputmode="tel"':'type="text"')+(q.t==='iata'?' maxlength="3" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"':'')+' value="'+esc(v)+'" placeholder="'+esc(q.ph||'')+'" autocomplete="off">';
+ box.innerHTML='<p class="ffSec">'+esc(q.sec)+' · '+(ffI+1)+' van '+L.length+'</p><h2>'+esc(q.q)+'</h2><p class="ffHelp">'+q.h+'</p>'+inp+'<div class="ffErr" id="ffErr"></div><div class="ffNav">'+(ffI>0?'<button type="button" class="ffBack" id="ffBack">Terug</button>':'')+(q.idk?'<button type="button" class="ffBack" id="ffIdk">Weet ik niet</button>':'')+(q.t==='choice'?'':'<button type="button" class="ffNext" id="ffNext">'+(ffI===L.length-1?'Bekijk je antwoorden':'Volgende')+'</button><span class="ffHint">of druk op Enter</span>')+'</div>';
+ box.style.animation='none';box.offsetHeight;box.style.animation='';
+ const el=document.getElementById('ffV');if(el){el.focus({preventScroll:true});el.addEventListener('input',()=>{ffA[q.k]=el.value;ffSave()});el.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.t!=='area'){e.preventDefault();ffNext()}})}
+ box.querySelectorAll('.ffOpt').forEach(b=>b.onclick=()=>{ffA[q.k]=b.dataset.o;ffI++;ffSave();ffShow()});
+ const n=document.getElementById('ffNext');if(n)n.onclick=ffNext;const ik=document.getElementById('ffIdk');if(ik)ik.onclick=()=>{ffA[q.k]='Weet ik niet';ffI++;ffSave();ffShow()};const bk=document.getElementById('ffBack');if(bk)bk.onclick=()=>{ffI--;ffSave();ffShow()}}
+function ffNext(){const q=ffList()[ffI];const el=document.getElementById('ffV');let v=el?el.value:ffA[q.k];if(q.t==='iata')v=String(v||'').trim().toUpperCase();
+ const err=ffVal(q,v);if(err){document.getElementById('ffErr').textContent=err;return}ffA[q.k]=typeof v==='string'?v.trim():v;ffI++;ffSave();ffShow()}
+const ffNice=(q,v)=>{if(!v)return '—';if(q.t==='date'){const d=new Date(v+'T12:00:00');return isNaN(d)?v:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}return v};
+function ffReview(){const L=ffList();const box=document.getElementById('ffStep');let sec='',rows='';
+ L.forEach((q,i)=>{if(q.sec!==sec){sec=q.sec;rows+='<p class="ffRevH">'+esc(sec)+'</p>'}rows+='<button type="button" data-i="'+i+'"><small>'+esc(q.q)+'</small><span>'+esc(ffNice(q,ffA[q.k]))+'</span><em>Wijzig</em></button>'});
+ const head=ffSent?'<p class="ffSec">Ontvangen</p><h2>Dank je! Je gegevens zijn binnen.</h2><p class="ffHelp">Verstuurd op '+esc(new Date(ffSent).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+'. Klopt er iets niet meer, bijvoorbeeld een gewijzigde vlucht? Pas het aan en verstuur opnieuw.</p>':'<p class="ffSec">Bijna klaar</p><h2>Klopt alles?</h2><p class="ffHelp">Tik op een antwoord om het aan te passen.</p>';
+ box.innerHTML=head+'<div class="ffRev">'+rows+'</div><div class="ffErr" id="ffErr"></div><div class="ffNav"><button type="button" class="ffNext" id="ffSend">'+(ffSent?'Opnieuw versturen':'Versturen')+'</button>'+(ffSent?'<button type="button" class="ffBack" id="ffOk">Sluiten</button>':'')+'</div>';
+ box.querySelectorAll('.ffRev button').forEach(b=>b.onclick=()=>{ffI=+b.dataset.i;ffSave();ffShow()});
+ document.getElementById('ffSend').onclick=ffSend;const ok=document.getElementById('ffOk');if(ok)ok.onclick=ffClose}
+async function ffSend(){const F=T.flightForm,btn=document.getElementById('ffSend'),er=document.getElementById('ffErr');const L=ffList();
+ const answers={};L.forEach(q=>answers[q.k]=String(ffA[q.k]||'').replace(/[\\"]/g,"'").replace(/[\r\n\t]+/g,' ').trim());
+ const payload={code,trip:T.name,departure:T.dep,form:'Flight and Insurance Info',submittedAt:new Date().toISOString(),answers};
+ if(!F.webhook){er.innerHTML='Versturen vanuit de app staat nog niet aan. Je antwoorden zijn bewaard. Vul ze voorlopig in via <a href="'+esc(F.formUrl)+'" target="_blank" rel="noopener" style="color:var(--acc2)">het formulier van Microsoft</a>.';return}
+ btn.disabled=true;btn.textContent='Bezig met versturen…';
+ try{const r=await fetch(F.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status);
+  ffSent=new Date().toISOString();done.flight=true;if(ffA.insOk==='Ja')done.ins=true;G.set(code+'-todo',done);ffSave();ffReview()}
+ catch(e){btn.disabled=false;btn.textContent='Opnieuw proberen';er.innerHTML='Versturen lukte niet. Check je internet en probeer het opnieuw; je antwoorden blijven bewaard. Lukt het echt niet? Gebruik dan <a href="'+esc(F.formUrl)+'" target="_blank" rel="noopener" style="color:var(--acc2)">het formulier van Microsoft</a>.'}}
+document.getElementById('ffClose').onclick=ffClose;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ff').hidden)ffClose()});
+document.getElementById('checks').addEventListener('click',e=>{if(e.target.closest('.ffBtn')){e.preventDefault();e.stopPropagation();ffOpen()}});
+const urlCode=(()=>{try{const u=new URL(location.href);return u.searchParams.get('code')||u.hash.slice(1)}catch(e){return ''}})();
+if(!openTrip(urlCode)&&!openTrip(G.get('code','')))showGate();
 }
 </script>
 </body>
