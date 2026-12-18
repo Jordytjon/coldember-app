@@ -173,15 +173,15 @@ header.has-hero p{color:#e4eaf0}
   </div>
   <details class="setup" id="setup"><summary>Naam of reis wijzigen</summary><div class="setupIn">
    <label>Jouw voornaam<input id="name" autocomplete="given-name" placeholder="Bijv. Sanne"></label>
-   <label>Reiscode<input id="code" autocapitalize="characters" placeholder="Bijv. MANG0705"></label>
+   <label>Jouw code<input id="code" autocapitalize="characters" placeholder="Bijv. MANG0705-K7PQ"></label>
    <button id="other" type="button" style="align-self:end;background:#0b2741;color:#FBF6EF;border-color:#2a4a69">Andere reis</button>
   </div></details>
  </div>
 </header>
 <section class="band" id="gate" hidden><div class="wrap" style="max-width:520px">
  <h2>Welkom bij Cold Ember</h2>
- <p class="lead">Vul de reiscode in die je van ons hebt gekregen. Dan zie je jouw tijdlijn, to-do's, programma en paklijst.</p>
- <form id="gateForm" style="display:flex;gap:10px;flex-wrap:wrap"><input id="gateCode" autocapitalize="characters" placeholder="Bijv. MANG0705" style="flex:1;font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);min-height:44px;background:var(--card);color:var(--ink)"><button type="submit" style="background:var(--acc);color:#fff;border-color:var(--acc)">Naar mijn reis</button></form>
+ <p class="lead">Vul je persoonlijke code in die je van ons hebt gekregen. Dan zie je jouw tijdlijn, to-do's, programma en paklijst.</p>
+ <form id="gateForm" style="display:flex;gap:10px;flex-wrap:wrap"><input id="gateCode" autocapitalize="characters" placeholder="Bijv. MANG0705-K7PQ" style="flex:1;font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);min-height:44px;background:var(--card);color:var(--ink)"><button type="submit" style="background:var(--acc);color:#fff;border-color:var(--acc)">Naar mijn reis</button></form>
  <p id="gateErr" class="note" style="color:var(--acc)"></p>
 </div></section>
 <div id="tripView">
@@ -240,7 +240,7 @@ header.has-hero p{color:#e4eaf0}
  Vragen? Mail <b>info@coldember.com</b> of bel/app <b>+31 6 44 63 47 44</b>. Liever even bellen met video: <a href="https://calendly.com/jordy-coldember/30min">plan 15 minuten in</a>.<br>Tot bij het vuur! — Team Cold Ember
 </div></footer>
 
-<div id="ff" hidden role="dialog" aria-modal="true" aria-label="Vluchtgegevens"><div class="ffTop"><b id="ffTitle">Vlucht &amp; verzekering</b><button class="ffX" id="ffClose" type="button">Sluiten</button></div><div class="ffBar"><i id="ffBarI"></i></div><div class="ffBody"><div class="ffIn" id="ffStep"></div></div></div>
+<div id="ff" hidden role="dialog" aria-modal="true" aria-label="Vragenlijst"><div class="ffTop"><b id="ffTitle">Vlucht &amp; verzekering</b><button class="ffX" id="ffClose" type="button">Sluiten</button></div><div class="ffBar"><i id="ffBarI"></i></div><div class="ffBody"><div class="ffIn" id="ffStep"></div></div></div>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -249,7 +249,7 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const today=new Date();today.setHours(0,0,0,0);
 
 const TRIPS={
-MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=UzBgTP-RJkGbEoBTQgJVUFqGTWC7FspItX6BhqHNez1URTA3SFQyQjZPQlZSVzlTUktBRDJCNkdOTC4u',webhook:'https://hook.eu1.make.com/ogi3voq2mxkj2y2o2hmlnkg7ydga7rax',arr:'SCO',retDep:'SCO'},sub:'De Mars-expeditie · 4x4 door West-Kazachstan · 9 dagen (7–15 mei), waarvan 8 in Kazachstan.',dep:'2027-05-07',len:9,progLead:'Dag voor dag. De route bouwt op naar steeds indrukwekkender landschappen; de gids past hem aan op het weer en het licht.',packNote:'Je slaapzak krijg je van ons. Je tas gaat mee in de 4x4. Overdag heb je alleen een dagrugzak nodig voor korte wandelingen.',
+MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=UzBgTP-RJkGbEoBTQgJVUFqGTWC7FspItX6BhqHNez1URTA3SFQyQjZPQlZSVzlTUktBRDJCNkdOTC4u',webhook:'https://hook.eu1.make.com/ogi3voq2mxkj2y2o2hmlnkg7ydga7rax',arr:'SCO',retDep:'SCO'},paxForm:{webhook:'https://hook.eu1.make.com/yn814ewh9wfhfr93uwwb3kp7wpeog5l8',ret:'2027-05-15'},sub:'De Mars-expeditie · 4x4 door West-Kazachstan · 9 dagen (7–15 mei), waarvan 8 in Kazachstan.',dep:'2027-05-07',len:9,progLead:'Dag voor dag. De route bouwt op naar steeds indrukwekkender landschappen; de gids past hem aan op het weer en het licht.',packNote:'Je slaapzak krijg je van ons. Je tas gaat mee in de 4x4. Overdag heb je alleen een dagrugzak nodig voor korte wandelingen.',
  kicker:'Kazachstan \u00b7 Op de bodem van een oeroude oceaan',
  hero:'img/mang-hero.jpg',heroPos:'72% 55%',
  galLead:'Per 4x4 en te voet door een landschap dat niet van deze planeet lijkt. Dit staat je te wachten.',
@@ -279,7 +279,7 @@ MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pa
  {o:8,t:'Terugvlucht en thuiskomst',p:'Met zand in je schoenen en een stempel in je paspoort.',i:'⌂'}
 ],
  TODO:[
- {id:'form',t:'Vragenlijst invullen',s:'Je ontvangt de link per mail zodra het vertrek bevestigd is.',o:-35},
+ {id:'form',t:'Deelnemersgegevens invullen',s:'Je naam zoals in je paspoort, paspoortgegevens, adres en hoe we je bereiken. Dat hebben we nodig voor de vergunningen en de boekingen ter plaatse.',o:-60},
  {id:'pass',t:'Paspoort checken',s:'Minimaal 6 maanden geldig na terugkomst. Een visum is voor deze reis niet nodig.',o:-120},
  {id:'flight',t:'Vlucht boeken en gegevens doorgeven',s:'Heenvlucht op 7 mei naar Aktau, meestal via Istanbul. Terugvlucht op 15 mei in de ochtend (je wordt in de nacht van 14 op 15 mei opgehaald). Geboekt? Vul hieronder je vlucht- en verzekeringsgegevens in.',o:-120},
  {id:'ins',t:'Reisverzekering geregeld',s:'Check dat je polis een afgelegen bestemming en eventuele repatriëring dekt.',o:-90},
@@ -358,14 +358,18 @@ KILI1002:{name:'Kilimanjaro',sub:'De trots van de porters · Machame-route · 10
  'Gezondheid en papieren':['Persoonlijke medicatie en klein EHBO-setje','Blarenpleisters','Handgel en vochtige doekjes','Paspoort en visum','Polis van je reisverzekering','Contant geld in USD']
 }}
 };
+// persoonlijke deelnemerscodes: code zonder streepje -> reiscode
+const PEOPLE={};
+[['MANG0705',['2WM8','8M3D','9ZJA','B6MS','GG43','HWE5','M6PX','P5BF','PUFH','S5ZW','T8GT','X3H6']]].forEach(([t,l])=>l.forEach(x=>PEOPLE[t+x]=t));
+const niceCode=c=>PEOPLE[c]?PEOPLE[c]+'-'+c.slice(PEOPLE[c].length):c;
 const nameIn=document.getElementById('name'),codeIn=document.getElementById('code');
 const G={get(k,d){try{const v=localStorage.getItem('ce-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ce-'+k,JSON.stringify(v))}catch(e){}}};
-let code='',T=null,MILES=[],TODO=[],DAYS=[],PACK={},done={},packed={};
+let code='',tripCode='',T=null,MILES=[],TODO=[],DAYS=[],PACK={},done={},packed={};
 const depIn={value:''};
 nameIn.value=G.get('name','');
 function openTrip(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(!TRIPS[c])return false;code=c;T=TRIPS[c];MILES=T.MILES;TODO=T.TODO;DAYS=T.DAYS;PACK=T.PACK;depIn.value=T.dep;
- done=G.get(code+'-todo',{});packed=G.get(code+'-pack',{});G.set('code',code);codeIn.value=code;
+ const tc=PEOPLE[c]||(TRIPS[c]?c:'');if(!tc)return false;code=c;tripCode=tc;T=TRIPS[tc];MILES=T.MILES;TODO=T.TODO;DAYS=T.DAYS;PACK=T.PACK;depIn.value=T.dep;
+ done=G.get(code+'-todo',{});packed=G.get(code+'-pack',{});G.set('code',code);codeIn.value=niceCode(code);
  document.getElementById('gate').hidden=true;document.getElementById('tripView').hidden=false;document.getElementById('setup').hidden=false;
  document.getElementById('sub').textContent=T.sub+' Hier zie je waar je staat, wat je al hoort te hebben ontvangen en wat je nog moet regelen.';
  document.getElementById('progLead').textContent=T.progLead;document.getElementById('packNote').textContent=T.packNote;
@@ -412,7 +416,7 @@ function render(){
  // to-do's
  const c=document.getElementById('checks');
  c.innerHTML=TODO.map(x=>{const due=ok?add(dep,x.o):null;const late=due&&due<today&&!done[x.id];
-  return '<label class="check'+(done[x.id]?' on':'')+'"><input type="checkbox" data-id="'+x.id+'"'+(done[x.id]?' checked':'')+'><span><b>'+esc(x.t)+(late?'<span class="tag">nu doen</span>':'')+'</b><small>'+esc(x.s)+(due?' · uiterlijk '+fmt(due):'')+'</small>'+(x.id==='flight'&&T.flightForm?(G.get(code+'-flight',{}).sent?'<span class="ffDone">✓ Vluchtgegevens verstuurd</span><br><button type="button" class="ffBtn">Bekijk of wijzig</button>':'<button type="button" class="ffBtn">Vul je vluchtgegevens in</button>'):'')+'</span></label>'}).join('');
+  return '<label class="check'+(done[x.id]?' on':'')+'"><input type="checkbox" data-id="'+x.id+'"'+(done[x.id]?' checked':'')+'><span><b>'+esc(x.t)+(late?'<span class="tag">nu doen</span>':'')+'</b><small>'+esc(x.s)+(due?' · uiterlijk '+fmt(due):'')+'</small>'+ffTodoBtn(x.id)+'</span></label>'}).join('');
  const nd=TODO.filter(x=>done[x.id]).length;
  document.getElementById('bar').style.width=(nd/TODO.length*100)+'%';
  document.getElementById('todoLead').textContent=nd===TODO.length?'Alles geregeld. Jij bent er klaar voor!':Math.round(nd/TODO.length*100)+'% · '+nd+' van '+TODO.length+' geregeld. Vink af wat je gedaan hebt.';
@@ -432,7 +436,7 @@ function render(){
 }
 
 nameIn.addEventListener('input',()=>{G.set('name',nameIn.value);if(T)render()});
-codeIn.addEventListener('change',()=>{if(!openTrip(codeIn.value)){codeIn.value=code}});
+codeIn.addEventListener('change',()=>{if(!openTrip(codeIn.value)){codeIn.value=niceCode(code)}});
 document.getElementById('other').addEventListener('click',()=>{G.set('code','');codeIn.value='';showGate()});
 document.getElementById('gateForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gateCode').value;document.getElementById('gateErr').textContent=openTrip(v)?'':'Deze code kennen we niet. Check de code in je mail of neem contact met ons op.'});
 document.getElementById('checks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;G.set(code+'-todo',done);render()});
@@ -440,9 +444,11 @@ document.getElementById('pack').addEventListener('change',e=>{const k=e.target.d
 const rb=document.getElementById('reset');
 rb.addEventListener('click',()=>{if(rb.dataset.sure){done={};packed={};G.set(code+'-todo',done);G.set(code+'-pack',packed);rb.textContent='Alles leegmaken';delete rb.dataset.sure;render()}else{rb.dataset.sure='1';rb.textContent='Zeker weten? Klik nog een keer'}});
 
-// ---------- vragenlijst vluchtgegevens & verzekering ----------
+// ---------- vragenlijsten in de app (vlucht & verzekering, deelnemersgegevens) ----------
 const IATA='Gebruik de drieletterige code (bijv. AMS, IST). Weet je hem niet? Zoek hem op via de <a href="https://www.iata.org/en/publications/directories/code-search/" target="_blank" rel="noopener">IATA Airport Code Search</a>.';
-const FFQ=[
+const COUNTRIES='Afghanistan,Albanië,Algerije,Andorra,Angola,Argentinië,Armenië,Australië,Azerbeidzjan,Bahrein,Bangladesh,Belarus,België,Benin,Bhutan,Bolivia,Bosnië en Herzegovina,Botswana,Brazilië,Brunei,Bulgarije,Burkina Faso,Burundi,Cambodja,Canada,Centraal-Afrikaanse Republiek,Chili,China,Colombia,Comoren,Congo-Brazzaville,Congo-Kinshasa,Costa Rica,Cuba,Cyprus,Denemarken,Djibouti,Dominicaanse Republiek,Duitsland,Ecuador,Egypte,El Salvador,Equatoriaal-Guinea,Eritrea,Estland,Eswatini,Ethiopië,Fiji,Filipijnen,Finland,Frankrijk,Gabon,Gambia,Georgië,Ghana,Griekenland,Guatemala,Guinee,Guinee-Bissau,Guyana,Haïti,Honduras,Hongarije,Ierland,IJsland,India,Indonesië,Irak,Iran,Israël,Italië,Ivoorkust,Jamaica,Japan,Jemen,Jordanië,Kaapverdië,Kameroen,Kazachstan,Kenia,Kirgizië,Koeweit,Kosovo,Kroatië,Laos,Lesotho,Letland,Libanon,Liberia,Libië,Liechtenstein,Litouwen,Luxemburg,Madagaskar,Malawi,Maldiven,Maleisië,Mali,Malta,Marokko,Mauritanië,Mauritius,Mexico,Moldavië,Monaco,Mongolië,Montenegro,Mozambique,Myanmar,Namibië,Nederland,Nepal,Nicaragua,Nieuw-Zeeland,Niger,Nigeria,Noord-Korea,Noord-Macedonië,Noorwegen,Oeganda,Oekraïne,Oezbekistan,Oman,Oostenrijk,Pakistan,Palestina,Panama,Papoea-Nieuw-Guinea,Paraguay,Peru,Polen,Portugal,Qatar,Roemenië,Rusland,Rwanda,Saoedi-Arabië,Senegal,Servië,Sierra Leone,Singapore,Slovenië,Slowakije,Soedan,Somalië,Spanje,Sri Lanka,Suriname,Syrië,Tadzjikistan,Taiwan,Tanzania,Thailand,Togo,Trinidad en Tobago,Tsjaad,Tsjechië,Tunesië,Turkije,Turkmenistan,Uruguay,Vaticaanstad,Venezuela,Verenigd Koninkrijk,Verenigde Arabische Emiraten,Verenigde Staten,Vietnam,Zambia,Zimbabwe,Zuid-Afrika,Zuid-Korea,Zuid-Soedan,Zweden,Zwitserland'.split(',');
+(()=>{const dl=document.createElement('datalist');dl.id='ffCountries';dl.innerHTML=COUNTRIES.map(c=>'<option value="'+esc(c)+'">').join('');document.body.appendChild(dl)})();
+const FLIGHT_Q=[
  {sec:'Jouw gegevens',k:'name',q:'Wat is je volledige naam?',h:'Zoals hij in je paspoort staat.',t:'text',ph:'Voor- en achternaam',req:1},
  {sec:'Heenreis',k:'outAir',q:'Met welke maatschappij(en) vlieg je heen?',h:'Meerdere? Zet er een komma tussen.',t:'text',ph:'Bijv. Turkish Airlines',req:1},
  {sec:'Heenreis',k:'outFrom',q:'Vanaf welk vliegveld vertrek je?',h:IATA,t:'iata',ph:'AMS',req:1},
@@ -458,53 +464,123 @@ const FFQ=[
  {sec:'Terugreis',k:'retTo',q:'Op welk vliegveld kom je thuis aan?',h:IATA,t:'iata',ph:'AMS',req:1},
  {sec:'Verzekering',k:'insOk',q:'Heb je al een reis- en noodverzekering voor deze reis?',h:'Die moet de activiteiten van de expeditie dekken, plus spoedeisende medische hulp, evacuatie en repatriëring.',t:'choice',opts:['Ja','Nee, nog niet'],req:1},
  {sec:'Verzekering',k:'insName',q:'Bij welke verzekeraar zit je?',h:'De maatschappij van je reis- en noodverzekering.',t:'text',ph:'Bijv. Allianz',req:1,if:a=>a.insOk==='Ja'},
- {sec:'Verzekering',k:'insTel',q:'Wat is het 24/7 alarmnummer van je verzekeraar?',h:'Het internationale nummer, beginnend met + en de landcode. Staat meestal op je verzekeringspas of in de app van je verzekeraar.',t:'tel',ph:'+31 ...',req:1,idk:1,if:a=>a.insOk==='Ja'},
+ {sec:'Verzekering',k:'insTel',q:'Wat is het 24/7 alarmnummer van je verzekeraar?',h:'Het internationale nummer, beginnend met + en de landcode. Staat meestal op je verzekeringspas of in de app van je verzekeraar.',t:'tel',ph:'+31 ...',req:1,alt:'Weet ik niet',if:a=>a.insOk==='Ja'},
  {sec:'Tot slot',k:'note',q:'Wil je nog iets kwijt?',h:'Heb je je verzekering nog niet geregeld? Laat het ons weten zodra dat wel zo is. Je kunt hier ook iets anders delen.',t:'area',ph:'Optioneel',req:0}
 ];
-let ffA={},ffI=0,ffSent=null;
-const ffKey=()=>code+'-flight';
-function ffList(){return FFQ.filter(q=>!q.if||q.if(ffA))}
-function ffOpen(){const F=T.flightForm;if(!F)return;const st=G.get(ffKey(),{});ffA=st.a||{};ffSent=st.sent||null;
- if(!ffA.name){const n=G.get('name','');if(n)ffA.name=n}
- FFQ.forEach(q=>{if(q.def&&!ffA[q.k]&&F[q.def])ffA[q.k]=F[q.def]});
+const PAX_Q=[
+ {sec:'Over jou',k:'fullName',q:'Wat is je volledige naam?',h:'Precies zoals hij in je paspoort staat, met al je voornamen.',t:'text',ph:'Voornamen en achternaam',req:1},
+ {sec:'Over jou',k:'callName',q:'Hoe mogen we je noemen?',h:'Je roepnaam of bijnaam.',t:'text',ph:'Bijv. Sanne',req:1},
+ {sec:'Over jou',k:'gender',q:'Wat is je geslacht?',h:'Nodig voor de vergunningen en de kamerverdeling.',t:'choice',opts:['Vrouw','Man','Anders'],req:1},
+ {sec:'Over jou',k:'dob',q:'Wat is je geboortedatum?',h:'Zoals in je paspoort.',t:'date',req:1,dob:1},
+ {sec:'Paspoort',k:'nationality',q:'Wat is je nationaliteit?',h:'Het land dat je paspoort heeft uitgegeven.',t:'country',ph:'Bijv. Nederland',req:1,dflt:'Nederland'},
+ {sec:'Paspoort',k:'passNo',q:'Wat is je paspoortnummer?',h:'Het documentnummer rechtsboven op de fotopagina.',t:'text',ph:'Bijv. NXA12B3C4',req:1,upper:1},
+ {sec:'Paspoort',k:'passExp',q:'Tot wanneer is je paspoort geldig?',h:'Je paspoort moet tot minstens 6 maanden na de reis geldig zijn.',t:'date',req:1,pass:1},
+ {sec:'Adres',k:'street',q:'Wat is je straat en huisnummer?',h:'Met toevoeging, als je die hebt.',t:'text',ph:'Bijv. Dorpsstraat 12a',req:1},
+ {sec:'Adres',k:'postcode',q:'Wat is je postcode?',h:'',t:'text',ph:'Bijv. 1234 AB',req:1,upper:1},
+ {sec:'Adres',k:'city',q:'In welke plaats woon je?',h:'',t:'text',ph:'Bijv. Utrecht',req:1},
+ {sec:'Adres',k:'country',q:'In welk land woon je?',h:'',t:'country',ph:'Bijv. Nederland',req:1,dflt:'Nederland'},
+ {sec:'Contact',k:'email',q:'Op welk e-mailadres bereiken we je?',h:'Hier sturen we de laatste reisinformatie naartoe.',t:'email',ph:'naam@voorbeeld.nl',req:1},
+ {sec:'Contact',k:'mobile',q:'Wat is je mobiele nummer?',h:'Met + en de landcode, bijv. +31 6 12345678.',t:'tel',ph:'+31 6 ...',req:1},
+ {sec:'Contact',k:'whatsapp',q:'Op welk nummer zit je op WhatsApp?',h:'Daarmee voegen we je toe aan de groepsapp van je reis. Hetzelfde nummer? Tik op de knop.',t:'tel',ph:'+31 6 ...',req:0,alt:'Zelfde als mobiel'},
+ {sec:'Ervaring',k:'expMulti',q:'Heb je ervaring met meerdaagse wandel- of trektochten?',h:'Geen zorgen: niet elke reis vraagt om wandel- of bergervaring. We stellen deze vragen bij al onze reizen, zodat je reisleider weet wat je gewend bent. Er is geen goed of fout antwoord.',t:'choice',opts:['Ja','Nee, dit wordt mijn eerste meerdaagse trektocht'],req:1},
+ {sec:'Ervaring',k:'expTreks',q:'Welke meerdaagse tochten waren voor jou het belangrijkst?',h:'Noem er maximaal drie, met regio en ongeveer hoeveel dagen. Bijv. Tour du Mont Blanc, Frankrijk, 10 dagen.',t:'area',ph:'Optioneel',req:0,if:a=>a.expMulti==='Ja'},
+ {sec:'Ervaring',k:'level',q:'Hoe schat je je huidige wandelniveau in?',h:'',t:'choice',opts:['Niveau 1: ik wandel af en toe','Niveau 2: ik wandel vaak, maar ben niet gewend aan meerdaagse tochten in de bergen','Niveau 3: ik wandel vaak en ben gewend aan meerdaagse tochten in de bergen'],req:1},
+ {sec:'Ervaring',k:'altitude',q:'Heb je ervaring met wandelen boven 2.500 meter?',h:'Ook dit vragen we bij elke reis. Voor veel reizen is het niet nodig.',t:'choice',opts:['Ja','Nee'],req:1},
+ {sec:'Noodcontact',k:'emName',q:'Wie is je noodcontact?',h:'De volledige naam van iemand thuis die we bellen als er iets met je is.',t:'text',ph:'Voor- en achternaam',req:1},
+ {sec:'Noodcontact',k:'emRel',q:'Wat is je relatie tot je noodcontact?',h:'',t:'text',ph:'Bijv. partner, moeder, vriend',req:1},
+ {sec:'Noodcontact',k:'emTel',q:'Wat is het telefoonnummer van je noodcontact?',h:'Met + en de landcode.',t:'tel',ph:'+31 6 ...',req:1},
+ {sec:'Noodcontact',k:'emEmail',q:'Wat is het e-mailadres van je noodcontact?',h:'',t:'email',ph:'naam@voorbeeld.nl',req:1},
+ {sec:'Gezondheid',k:'medical',q:'Heb je medische aandoeningen waar we van moeten weten?',h:'Beschrijf alles wat relevant is. Niets? Tik op Nee.',t:'area',ph:'Bijv. astma, diabetes, knieblessure',req:1,alt:'Nee'},
+ {sec:'Gezondheid',k:'medication',q:'Gebruik je medicijnen waar we van moeten weten?',h:'Noem alles wat relevant is. Niets? Tik op Nee.',t:'area',ph:'Bijv. insuline, bloedverdunners',req:1,alt:'Nee'},
+ {sec:'Gezondheid',k:'diet',q:'Heb je een dieetwens?',h:'',t:'choice',opts:['Geen','Pescotarisch','Vegetarisch','Veganistisch','Geen zuivel','Geen eieren','Geen pinda’s','Geen gluten','Anders'],req:1},
+ {sec:'Gezondheid',k:'dietOther',q:'Welke dieetwens heb je?',h:'',t:'text',ph:'Omschrijf je dieetwens',req:1,if:a=>a.diet==='Anders'},
+ {sec:'Gezondheid',k:'allergy',q:'Heb je ernstige allergieën of intoleranties?',h:'Zo ja, dan stellen we je een paar extra vragen, zodat we onderweg goed voor je kunnen zorgen.',t:'choice',opts:['Ja','Nee'],req:1},
+ {sec:'Allergie',k:'nonFood',q:'Heb je ernstige allergieën die niet met eten te maken hebben?',h:'Bijv. wespensteken, latex of medicijnen. Geen? Tik op Nee.',t:'area',ph:'Omschrijf je allergie',req:1,alt:'Nee',if:a=>a.allergy==='Ja'},
+ {sec:'Allergie',k:'foodAllergy',q:'Welke voedselallergieën heb je?',h:'Kies alles wat van toepassing is.',t:'multi',opts:['Zuivel','Vis','Schaaldieren','Noten','Eieren','Tarwe','Soja','Anders','Ik heb geen voedselallergieën'],excl:'Ik heb geen voedselallergieën',req:1,if:a=>a.allergy==='Ja'},
+ {sec:'Allergie',k:'foodOther',q:'Welke andere voedselallergie heb je?',h:'',t:'text',ph:'Omschrijf je allergie',req:1,if:a=>a.allergy==='Ja'&&String(a.foodAllergy||'').split('; ').includes('Anders')},
+ {sec:'Allergie',k:'smallAmt',q:'Kun je kleine hoeveelheden van het allergeen veilig eten?',h:'',t:'choice',opts:['Ja','Nee'],req:1,if:a=>a.allergy==='Ja'&&String(a.foodAllergy||'')!=='Ik heb geen voedselallergieën'},
+ {sec:'Allergie',k:'othersCarry',q:'Mogen mensen om je heen het allergeen bij zich hebben en eten?',h:'',t:'choice',opts:['Ja','Nee'],req:1,if:a=>a.allergy==='Ja'&&String(a.foodAllergy||'')!=='Ik heb geen voedselallergieën'},
+ {sec:'Allergie',k:'symptoms',q:'Welke klachten krijg je bij een reactie?',h:'Kies alles wat van toepassing is.',t:'multi',opts:['Tintelingen of jeuk in de mond','Netelroos, jeuk of eczeem','Zwelling van lippen, gezicht, tong of keel','Piepende ademhaling, verstopte neus of benauwdheid','Buikpijn, diarree, misselijkheid of overgeven','Duizeligheid, licht in het hoofd of flauwvallen','Anders'],req:1,if:a=>a.allergy==='Ja'},
+ {sec:'Allergie',k:'symOther',q:'Welke andere klachten krijg je?',h:'',t:'text',ph:'Omschrijf je klachten',req:1,if:a=>a.allergy==='Ja'&&String(a.symptoms||'').split('; ').includes('Anders')},
+ {sec:'Allergie',k:'anaphylaxis',q:'Heb je ooit een anafylactische reactie gehad?',h:'Een ernstige, levensbedreigende allergische reactie.',t:'choice',opts:['Ja','Nee'],req:1,if:a=>a.allergy==='Ja'},
+ {sec:'Allergie',k:'epipen',q:'Heb je een adrenalinepen (bijv. EpiPen) bij je?',h:'',t:'choice',opts:['Ja','Nee'],req:1,if:a=>a.allergy==='Ja'},
+ {sec:'Allergie',k:'allergyDetails',q:'Wat moeten we nog meer weten om in te schatten hoe ernstig je allergie is?',h:'Alles wat helpt, bijv. hoe snel een reactie opkomt en wat we dan moeten doen.',t:'area',ph:'Je toelichting',req:1,if:a=>a.allergy==='Ja'},
+ {sec:'Tot slot',k:'confirmPhys',q:'Je weet dat dit een fysiek uitdagende expeditie in afgelegen terrein is, en dat je zelf verantwoordelijk bent voor je conditie en een goede verzekering.',h:'',t:'choice',opts:['Ja, ik bevestig'],req:1},
+ {sec:'Tot slot',k:'confirmTerms',q:'Je hebt de brochure gelezen en gaat akkoord met de reisvoorwaarden, inclusief wat wel en niet in de prijs zit.',h:'',t:'choice',opts:['Ja, ik bevestig'],req:1}
+];
+const FORMS={
+ flight:{todo:'flight',cfg:'flightForm',title:'Vlucht & verzekering',name:'Flight and Insurance Info',Q:FLIGHT_Q,sentTxt:'✓ Vluchtgegevens verstuurd',startTxt:'Vul je vluchtgegevens in'},
+ pax:{todo:'form',cfg:'paxForm',title:'Deelnemersgegevens',name:'Participant Form',Q:PAX_Q,sentTxt:'✓ Deelnemersgegevens verstuurd',startTxt:'Vul je deelnemersgegevens in'}
+};
+let CUR=FORMS.flight,ffA={},ffI=0,ffSent=null,ffWarned={};
+const ffKey=()=>code+'-'+(CUR===FORMS.flight?'flight':'pax');
+function ffTodoBtn(id){for(const f in FORMS){const F=FORMS[f];if(F.todo===id&&T[F.cfg]){const st=G.get(code+'-'+f,{}),sent=st.sent;const tot=F.Q.filter(q=>!q.if||q.if(st.a||{})).length;const busy=!sent&&st.i>0;return (busy?'<span class="ffDone">Bezig: vraag '+Math.min(st.i+1,tot)+' van '+tot+'. Je antwoorden zijn bewaard.</span><br><button type="button" class="ffBtn" data-f="'+f+'">Ga verder waar je was</button>':sent?'<span class="ffDone">'+esc(F.sentTxt)+'</span><br><button type="button" class="ffBtn" data-f="'+f+'">Bekijk of wijzig</button>':'<button type="button" class="ffBtn" data-f="'+f+'">'+esc(F.startTxt)+'</button>')}}return ''}
+function ffList(){return CUR.Q.filter(q=>!q.if||q.if(ffA))}
+function ffOpen(f){CUR=FORMS[f]||FORMS.flight;const F=T[CUR.cfg];if(!F)return;const st=G.get(ffKey(),{});ffA=st.a||{};ffSent=st.sent||null;ffWarned={};
+ const other=G.get(code+'-'+(f==='pax'?'flight':'pax'),{}).a||{};
+ if(f==='pax'){if(!ffA.fullName&&other.name)ffA.fullName=other.name;if(!ffA.callName){const n=G.get('name','');if(n)ffA.callName=n}}
+ else{if(!ffA.name&&other.fullName)ffA.name=other.fullName;if(!ffA.name){const n=G.get('name','');if(n)ffA.name=n}}
+ CUR.Q.forEach(q=>{if(q.def&&!ffA[q.k]&&F[q.def])ffA[q.k]=F[q.def];if(q.dflt&&!ffA[q.k])ffA[q.k]=q.dflt});
+ document.getElementById('ffTitle').textContent=CUR.title;
  ffI=ffSent?ffList().length:Math.min(st.i||0,ffList().length);document.getElementById('ff').hidden=false;document.body.style.overflow='hidden';ffShow()}
 function ffSave(){G.set(ffKey(),{a:ffA,i:ffI,sent:ffSent})}
 function ffClose(){ffSave();document.getElementById('ff').hidden=true;document.body.style.overflow='';render()}
-function ffVal(q,v){v=String(v||'').trim();if(!q.req&&!v)return '';if(!v)return 'Vul dit even in om verder te gaan.';
+const ffRet=()=>{const F=T[CUR.cfg]||{};if(F.ret)return new Date(F.ret+'T12:00:00');const d=new Date(T.dep+'T12:00:00');d.setDate(d.getDate()+14);return d};
+function ffVal(q,v){v=String(v||'').trim();if(!q.req&&!v)return '';if(!v)return q.t==='multi'?'Kies minstens één optie.':'Vul dit even in om verder te gaan.';if(q.alt&&v===q.alt)return '';
  if(q.t==='iata'&&!/^[A-Za-z]{3}$/.test(v))return 'Gebruik precies drie letters, bijv. AMS.';
  if(q.t==='time'&&!/^\d{1,2}:\d{2}$/.test(v))return 'Gebruik de notatie uu:mm, bijv. 14:30.';
- if(q.t==='tel'&&v!=='Weet ik niet'&&!/^\+[\d\s()-]{6,}$/.test(v))return 'Begin met + en de landcode, bijv. +31 20 ...';return ''}
-function ffShow(){const L=ffList();const box=document.getElementById('ffStep');box.parentNode.scrollTop=0;document.getElementById('ffBarI').style.width=Math.min(100,ffI/L.length*100)+'%';
+ if(q.t==='tel'&&!/^\+[\d\s()-]{6,}$/.test(v))return 'Begin met + en de landcode, bijv. +31 6 ...';
+ if(q.t==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'Dit lijkt geen geldig e-mailadres.';
+ if(q.t==='date'&&isNaN(new Date(v+'T12:00:00')))return 'Kies een datum.';
+ if(q.dob){const d=new Date(v+'T12:00:00'),a=(new Date(T.dep+'T12:00:00')-d)/(365.25*864e5);if(a<12||a>95)return 'Klopt deze geboortedatum? Kies de datum uit je paspoort.'}
+ if(q.pass){const d=new Date(v+'T12:00:00'),min=ffRet();min.setMonth(min.getMonth()+6);if(d<min&&!ffWarned[q.k]){ffWarned[q.k]=1;return 'Let op: je paspoort moet geldig zijn tot minstens '+min.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})+'. Vraag op tijd een nieuw paspoort aan. Klopt de datum toch? Tik nog een keer op Volgende.'}}
+ return ''}
+function ffShow(){const L=ffList();const box=document.getElementById('ffStep');box.parentNode.scrollTop=0;
+ if(CUR===FORMS.pax&&!PEOPLE[code]){document.getElementById('ffBarI').style.width='0%';
+  box.innerHTML='<p class="ffSec">Eerst even dit</p><h2>Wat is je persoonlijke code?</h2><p class="ffHelp">Iedere deelnemer heeft een eigen code, zodat we je gegevens aan jou kunnen koppelen. Je vindt hem in de mail van Cold Ember, bijv. '+esc(tripCode)+'-K7PQ.</p><input id="ffV" type="text" autocapitalize="characters" placeholder="'+esc(tripCode)+'-...." autocomplete="off" style="text-transform:uppercase;letter-spacing:.06em"><div class="ffErr" id="ffErr"></div><div class="ffNav"><button type="button" class="ffNext" id="ffNext">Verder</button></div>';
+  const go=()=>{const v=document.getElementById('ffV').value;const c=String(v).toUpperCase().replace(/[^A-Z0-9]/g,'');if(PEOPLE[c]&&PEOPLE[c]===tripCode){const keep=ffA;openTrip(c);ffA=Object.assign({},keep,G.get(ffKey(),{}).a||{});ffI=0;ffSave();ffShow()}else document.getElementById('ffErr').textContent='Deze code kennen we niet. Check de mail van Cold Ember of app ons even.'};
+  document.getElementById('ffNext').onclick=go;document.getElementById('ffV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});return}
+ document.getElementById('ffBarI').style.width=Math.min(100,ffI/L.length*100)+'%';
  if(ffI>=L.length)return ffReview();
  const q=L[ffI],v=ffA[q.k]||'';let inp='';
- if(q.t==='choice')inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt'+(v===o?' on':'')+'" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
+ if(q.t==='multi'){const sel=String(v||'').split('; ').filter(Boolean);inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt ffM'+(sel.includes(o)?' on':'')+'" data-o="'+esc(o)+'">'+(sel.includes(o)?'✓ ':'')+esc(o)+'</button>').join('')+'</div>'}
+ else if(q.t==='choice')inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt'+(v===o?' on':'')+'" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
  else if(q.t==='area')inp='<textarea id="ffV" placeholder="'+esc(q.ph||'')+'">'+esc(v)+'</textarea>';
- else inp='<input id="ffV" '+(q.t==='date'?'type="date"':q.t==='time'?'type="time"':q.t==='tel'?'type="tel" inputmode="tel"':'type="text"')+(q.t==='iata'?' maxlength="3" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"':'')+' value="'+esc(v)+'" placeholder="'+esc(q.ph||'')+'" autocomplete="off">';
- box.innerHTML='<p class="ffSec">'+esc(q.sec)+' · '+(ffI+1)+' van '+L.length+'</p><h2>'+esc(q.q)+'</h2><p class="ffHelp">'+q.h+'</p>'+inp+'<div class="ffErr" id="ffErr"></div><div class="ffNav">'+(ffI>0?'<button type="button" class="ffBack" id="ffBack">Terug</button>':'')+(q.idk?'<button type="button" class="ffBack" id="ffIdk">Weet ik niet</button>':'')+(q.t==='choice'?'':'<button type="button" class="ffNext" id="ffNext">'+(ffI===L.length-1?'Bekijk je antwoorden':'Volgende')+'</button><span class="ffHint">of druk op Enter</span>')+'</div>';
+ else inp='<input id="ffV" '+(q.t==='date'?'type="date"':q.t==='time'?'type="time"':q.t==='tel'?'type="tel" inputmode="tel"':q.t==='email'?'type="email" inputmode="email" autocapitalize="off"':'type="text"')+(q.t==='country'?' list="ffCountries"':'')+(q.t==='iata'?' maxlength="3" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"':'')+(q.upper?' autocapitalize="characters" style="text-transform:uppercase"':'')+' value="'+esc(v===q.alt?'':v)+'" placeholder="'+esc(q.ph||'')+'" autocomplete="off">';
+ box.innerHTML='<p class="ffSec">'+esc(q.sec)+' · '+(ffI+1)+' van '+L.length+'</p><h2>'+esc(q.q)+'</h2>'+(q.h?'<p class="ffHelp">'+q.h+'</p>':'')+inp+'<div class="ffErr" id="ffErr"></div><div class="ffNav">'+(ffI>0?'<button type="button" class="ffBack" id="ffBack">Terug</button>':'')+(q.alt?'<button type="button" class="ffBack" id="ffAlt">'+esc(q.alt)+'</button>':'')+(q.t==='choice'?'':'<button type="button" class="ffNext" id="ffNext">'+(ffI===L.length-1?'Bekijk je antwoorden':'Volgende')+'</button>'+(q.t==='multi'?'':'<span class="ffHint">of druk op Enter</span>'))+'</div>'+(CUR===FORMS.pax&&ffI>0?'<p class="ffHelp" style="margin-top:18px">Je antwoorden worden automatisch bewaard. <a href="#" id="ffLater" style="color:var(--acc2)">Stop en ga later verder</a></p>':'');
  box.style.animation='none';box.offsetHeight;box.style.animation='';
  const el=document.getElementById('ffV');if(el){el.focus({preventScroll:true});el.addEventListener('input',()=>{ffA[q.k]=el.value;ffSave()});el.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.t!=='area'){e.preventDefault();ffNext()}})}
- box.querySelectorAll('.ffOpt').forEach(b=>b.onclick=()=>{ffA[q.k]=b.dataset.o;ffI++;ffSave();ffShow()});
- const n=document.getElementById('ffNext');if(n)n.onclick=ffNext;const ik=document.getElementById('ffIdk');if(ik)ik.onclick=()=>{ffA[q.k]='Weet ik niet';ffI++;ffSave();ffShow()};const bk=document.getElementById('ffBack');if(bk)bk.onclick=()=>{ffI--;ffSave();ffShow()}}
-function ffNext(){const q=ffList()[ffI];const el=document.getElementById('ffV');let v=el?el.value:ffA[q.k];if(q.t==='iata')v=String(v||'').trim().toUpperCase();
+ box.querySelectorAll('.ffOpt:not(.ffM)').forEach(b=>b.onclick=()=>{ffA[q.k]=b.dataset.o;ffI++;ffSave();ffShow()});
+ box.querySelectorAll('.ffM').forEach(b=>b.onclick=()=>{let sel=String(ffA[q.k]||'').split('; ').filter(Boolean);const o=b.dataset.o;
+  if(sel.includes(o))sel=sel.filter(x=>x!==o);else{sel=q.excl&&o===q.excl?[o]:sel.filter(x=>x!==q.excl).concat(o)}
+  ffA[q.k]=q.opts.filter(x=>sel.includes(x)).join('; ');ffSave();const keep=box.parentNode.scrollTop;ffShow();box.parentNode.scrollTop=keep});
+ const n=document.getElementById('ffNext');if(n)n.onclick=ffNext;const al=document.getElementById('ffAlt');if(al)al.onclick=()=>{ffA[q.k]=q.alt;ffI++;ffSave();ffShow()};const bk=document.getElementById('ffBack');if(bk)bk.onclick=()=>{ffI--;ffSave();ffShow()};const lt=document.getElementById('ffLater');if(lt)lt.onclick=e=>{e.preventDefault();ffClose()}}
+function ffNext(){const q=ffList()[ffI];const el=document.getElementById('ffV');let v=(el&&q.t!=='multi')?el.value:ffA[q.k];if(q.t==='iata'||q.upper)v=String(v||'').trim().toUpperCase();
  const err=ffVal(q,v);if(err){document.getElementById('ffErr').textContent=err;return}ffA[q.k]=typeof v==='string'?v.trim():v;ffI++;ffSave();ffShow()}
 const ffNice=(q,v)=>{if(!v)return '—';if(q.t==='date'){const d=new Date(v+'T12:00:00');return isNaN(d)?v:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}return v};
 function ffReview(){const L=ffList();const box=document.getElementById('ffStep');let sec='',rows='';
  L.forEach((q,i)=>{if(q.sec!==sec){sec=q.sec;rows+='<p class="ffRevH">'+esc(sec)+'</p>'}rows+='<button type="button" data-i="'+i+'"><small>'+esc(q.q)+'</small><span>'+esc(ffNice(q,ffA[q.k]))+'</span><em>Wijzig</em></button>'});
- const head=ffSent?'<p class="ffSec">Ontvangen</p><h2>Dank je! Je gegevens zijn binnen.</h2><p class="ffHelp">Verstuurd op '+esc(new Date(ffSent).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+'. Klopt er iets niet meer, bijvoorbeeld een gewijzigde vlucht? Pas het aan en verstuur opnieuw.</p>':'<p class="ffSec">Bijna klaar</p><h2>Klopt alles?</h2><p class="ffHelp">Tik op een antwoord om het aan te passen.</p>';
+ const what=CUR===FORMS.pax?'je deelnemersgegevens':'je gegevens';
+ const head=ffSent?'<p class="ffSec">Ontvangen</p><h2>Dank je! '+(CUR===FORMS.pax?'Je deelnemersgegevens zijn binnen.':'Je gegevens zijn binnen.')+'</h2><p class="ffHelp">Verstuurd op '+esc(new Date(ffSent).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+'. Klopt er iets niet meer? Pas het aan en verstuur opnieuw.</p>':'<p class="ffSec">Bijna klaar</p><h2>Klopt alles?</h2><p class="ffHelp">Tik op een antwoord om het aan te passen. Je persoonlijke code: <b>'+esc(niceCode(code))+'</b>.</p>';
  box.innerHTML=head+'<div class="ffRev">'+rows+'</div><div class="ffErr" id="ffErr"></div><div class="ffNav"><button type="button" class="ffNext" id="ffSend">'+(ffSent?'Opnieuw versturen':'Versturen')+'</button>'+(ffSent?'<button type="button" class="ffBack" id="ffOk">Sluiten</button>':'')+'</div>';
  box.querySelectorAll('.ffRev button').forEach(b=>b.onclick=()=>{ffI=+b.dataset.i;ffSave();ffShow()});
  document.getElementById('ffSend').onclick=ffSend;const ok=document.getElementById('ffOk');if(ok)ok.onclick=ffClose}
-async function ffSend(){const F=T.flightForm,btn=document.getElementById('ffSend'),er=document.getElementById('ffErr');const L=ffList();
+async function ffSend(){const F=T[CUR.cfg],btn=document.getElementById('ffSend'),er=document.getElementById('ffErr');const L=ffList();
  const answers={};L.forEach(q=>answers[q.k]=String(ffA[q.k]||'').replace(/[\\"]/g,"'").replace(/[\r\n\t]+/g,' ').trim());
- const payload={code,trip:T.name,departure:T.dep,form:'Flight and Insurance Info',submittedAt:new Date().toISOString(),answers};
- if(!F.webhook){er.innerHTML='Versturen vanuit de app staat nog niet aan. Je antwoorden zijn bewaard. Vul ze voorlopig in via <a href="'+esc(F.formUrl)+'" target="_blank" rel="noopener" style="color:var(--acc2)">het formulier van Microsoft</a>.';return}
+ if(CUR===FORMS.pax){const mo=(k,o)=>{if(answers[k]&&answers[o])answers[k]=answers[k].split('; ').map(x=>x==='Anders'?'Anders: '+answers[o]:x).join('; ');delete answers[o]};mo('diet','dietOther');mo('foodAllergy','foodOther');mo('symptoms','symOther')}
+ const payload={code:niceCode(code),tripCode,trip:T.name,departure:T.dep,form:CUR.name,submittedAt:new Date().toISOString(),answers};
+ const fallback=F.formUrl?'Vul ze voorlopig in via <a href="'+esc(F.formUrl)+'" target="_blank" rel="noopener" style="color:var(--acc2)">het online formulier</a>.':'Mail ons gerust via info@coldember.com.';
+ if(!F.webhook){er.innerHTML='Versturen vanuit de app staat nog niet aan. Je antwoorden zijn bewaard. '+fallback;return}
  btn.disabled=true;btn.textContent='Bezig met versturen…';
  try{const r=await fetch(F.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status);
-  ffSent=new Date().toISOString();done.flight=true;if(ffA.insOk==='Ja')done.ins=true;G.set(code+'-todo',done);ffSave();ffReview()}
- catch(e){btn.disabled=false;btn.textContent='Opnieuw proberen';er.innerHTML='Versturen lukte niet. Check je internet en probeer het opnieuw; je antwoorden blijven bewaard. Lukt het echt niet? Gebruik dan <a href="'+esc(F.formUrl)+'" target="_blank" rel="noopener" style="color:var(--acc2)">het formulier van Microsoft</a>.'}}
+  ffSent=new Date().toISOString();done[CUR.todo]=true;
+  if(CUR===FORMS.flight&&ffA.insOk==='Ja')done.ins=true;
+  if(CUR===FORMS.pax){const min=ffRet();min.setMonth(min.getMonth()+6);if(new Date(ffA.passExp+'T12:00:00')>=min)done.pass=true}
+  G.set(code+'-todo',done);ffSave();ffReview()}
+ catch(e){btn.disabled=false;btn.textContent='Opnieuw proberen';er.innerHTML='Versturen lukte niet. Check je internet en probeer het opnieuw; je antwoorden blijven bewaard. Lukt het echt niet? '+fallback}}
 document.getElementById('ffClose').onclick=ffClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ff').hidden)ffClose()});
-document.getElementById('checks').addEventListener('click',e=>{if(e.target.closest('.ffBtn')){e.preventDefault();e.stopPropagation();ffOpen()}});
+document.getElementById('checks').addEventListener('click',e=>{const b=e.target.closest('.ffBtn');if(b){e.preventDefault();e.stopPropagation();ffOpen(b.dataset.f||'flight')}});
 const urlCode=(()=>{try{const u=new URL(location.href);return u.searchParams.get('code')||u.hash.slice(1)}catch(e){return ''}})();
 if(!openTrip(urlCode)&&!openTrip(G.get('code','')))showGate();
 }
