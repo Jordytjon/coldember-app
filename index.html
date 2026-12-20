@@ -249,7 +249,7 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const today=new Date();today.setHours(0,0,0,0);
 
 const TRIPS={
-MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=UzBgTP-RJkGbEoBTQgJVUFqGTWC7FspItX6BhqHNez1URTA3SFQyQjZPQlZSVzlTUktBRDJCNkdOTC4u',webhook:'https://hook.eu1.make.com/ogi3voq2mxkj2y2o2hmlnkg7ydga7rax',arr:'SCO',retDep:'SCO'},paxForm:{webhook:'https://hook.eu1.make.com/yn814ewh9wfhfr93uwwb3kp7wpeog5l8',ret:'2027-05-15'},sub:'De Mars-expeditie · 4x4 door West-Kazachstan · 9 dagen (7–15 mei), waarvan 8 in Kazachstan.',dep:'2027-05-07',len:9,progLead:'Dag voor dag. De route bouwt op naar steeds indrukwekkender landschappen; de gids past hem aan op het weer en het licht.',packNote:'Je slaapzak krijg je van ons. Je tas gaat mee in de 4x4. Overdag heb je alleen een dagrugzak nodig voor korte wandelingen.',
+MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=UzBgTP-RJkGbEoBTQgJVUFqGTWC7FspItX6BhqHNez1URTA3SFQyQjZPQlZSVzlTUktBRDJCNkdOTC4u',webhook:'https://hook.eu1.make.com/ogi3voq2mxkj2y2o2hmlnkg7ydga7rax',arr:'SCO',retDep:'SCO'},paxForm:{webhook:'https://hook.eu1.make.com/yn814ewh9wfhfr93uwwb3kp7wpeog5l8',ret:'2027-05-15'},sub:'De Mars-expeditie · 4x4 door West-Kazachstan · 8 dagen (8–15 mei).',dep:'2027-05-07',len:9,progLead:'Dag voor dag. De route bouwt op naar steeds indrukwekkender landschappen; de gids past hem aan op het weer en het licht.',packNote:'Slaapzak, slaapmat, tent en kussen krijg je van ons. Je tas gaat mee in de 4x4; overdag heb je alleen een dagrugzak nodig. Wat optioneel is, is handig maar niet nodig.',
  kicker:'Kazachstan \u00b7 Op de bodem van een oeroude oceaan',
  hero:'img/mang-hero.jpg',heroPos:'72% 55%',
  galLead:'Per 4x4 en te voet door een landschap dat niet van deze planeet lijkt. Dit staat je te wachten.',
@@ -265,10 +265,10 @@ MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pa
  MILES:[
  {o:null,t:'Boeking en aanbetaling',p:'Je plek is vastgelegd. De groep is compleet!',i:'✓'},
  {o:null,t:'Welkomstmail',p:'Direct na je boeking ontvang je onze welkomstmail.',i:'✉'},
- {o:-164,t:'WhatsApp-groep en deze reispagina',p:'Omdat de groep compleet is, maken we de WhatsApp-groep al aan en krijg je je reiscode.',i:'💬'},
+ {o:-164,t:'WhatsApp-groep',p:'Omdat de groep compleet is, maken we de WhatsApp-groep al aan.',i:'💬'},
  {o:-164,t:'Je kunt je vlucht boeken',p:'Heenvlucht op 7 mei, terugvlucht op 15 mei in de ochtend. Stem vluchten eventueel samen af in de WhatsApp-groep.',i:'✈'},
  {o:-90,t:'Eerste restbetaling (50%)',p:'De helft van het restbedrag, via WeTravel.',i:'€'},
- {o:-42,t:'Je reis gaat door: vragenlijst en paklijst',p:'Je ontvangt de bevestiging, een korte vragenlijst (medisch, dieet, kledingmaat) en de paklijst.',i:'📝'},
+ {o:-90,app:1,t:'Je reis gaat door: toegang tot de app, vragenlijst en paklijst',p:'Je reis is bevestigd. Je logt in met je persoonlijke code en vindt hier je deelnemersformulier en de paklijst.',i:'📱'},
  {o:-35,t:'Herinnering vragenlijst',p:'Alleen als je hem nog niet hebt ingevuld.',i:'🔔'},
  {o:-30,t:'Laatste restbetaling',p:'De tweede helft van het restbedrag.',i:'€'},
  {o:-28,t:'Welkomstpakket bij je thuis',p:'Met je Cold Ember-T-shirt in jouw maat, het magazine en je expeditiepaspoort.',i:'🎁'},
@@ -292,28 +292,31 @@ MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pa
  DAYS:[
  ['Vertrek en aankomst','Je vliegt naar Aktau, meestal met een overstap in Istanbul. We halen je op van het vliegveld en brengen je naar het hotel om bij te komen.','vliegdag'],
  ['Kennismaken met Aktau','Korte wandeling langs de kust tussen rotsen en strand, en samen dineren als voorbereiding op de wildernis.',''],
- ['Vallei van de stenen bollen','Naar Torysh, de Vallei van de Stenen Bollen. \u2019s Avonds zetten we voor het eerst ons basiskamp op.','4x4 · eerste nacht wildkamperen','img/mang-4x4.jpg'],
+ ['Vallei van de stenen bollen','Naar Torysh, de Vallei van de Stenen Bollen. \u2019s Avonds zetten we voor het eerst ons basiskamp op.','4x4 · eerste nacht wildkamperen','img/mang-torysh.jpg'],
  ['Vallei van de kastelen','Sherkala, het Leeuwenfort, en de bizarre formaties van Airaqty te voet. Kamp in de Vallei van de Kastelen.','','img/mang-airaqty.jpg'],
  ['De kleuren van Tiramisu','Voorraden aanvullen en verder naar de gelaagde bergen van Tiramisu: oker, wit en roze.',''],
  ['Bozzhyra: de machtige pilaren','Wandeling door een canyon, dan naar Bokty en \u2019s avonds Azu Tisteri, de Tanden van de Draak.','','img/mang-pilaren.jpg'],
- ['Bozzhyra: Mars op aarde','Langs de rand van de klif naar een uitzichtpunt over Bozzhyra: witte zuilen en eindeloze plateaus.','','img/mang-bozzhyra.jpg'],
- ['De Drakenkam','Een pas met vier uitkijkpunten over Bozzhyra, en dan terug naar de bewoonde wereld en het hotel.','hoogtepunt','img/mang-drakenkam.jpg'],
+ ['Bozzhyra: Mars op aarde','Langs de rand van de klif naar een uitzichtpunt over Bozzhyra: witte zuilen en eindeloze plateaus.','','img/mang-drakenkam.jpg'],
+ ['De Drakenkam','Een pas met vier uitkijkpunten over Bozzhyra, en dan terug naar de bewoonde wereld en het hotel.','hoogtepunt','img/mang-bozzhyra.jpg'],
  ['De terugvlucht','In de nacht word je opgehaald bij het hotel; \u2019s ochtends vlieg je naar huis.','vliegdag']
 ],
  PACK:{
- 'Tassen':['Reistas of zachte duffel (past makkelijk in de 4x4)','Dagrugzak 20–30 liter','Drybags of plastic zakken tegen stof'],
- 'Kleding':['Ademende shirts met lange mouwen','Lichte wandelbroek','Fleece of warme trui voor de avond','Lichte donsjas of warme jas','Wind- en regenjas','Muts en dunne handschoenen voor de nacht','Pet of zonnehoed','Buff tegen zon en stof'],
- 'Schoenen':['Ingelopen wandelschoenen','Sandalen of slippers voor het kamp'],
- 'Slapen en kamp':['Kussensloop of klein reiskussen','Oordopjes en slaapmasker','Hoofdlamp met reservebatterijen'],
- 'Zon en woestijn':['Zonnebril met polariserende glazen','Zonnebrand factor 50 en lippenbalsem','Herbruikbare waterfles (2 liter)','Eigen snacks','Vochtige doekjes en handgel'],
- 'Gezondheid en papieren':['Persoonlijke medicatie en klein EHBO-setje','Paspoort','Polis van je reisverzekering','Contant geld voor de fooi','Powerbank']
+ 'Kleding':['Synthetische of merino wandelshirts (2–3)','Gewone T-shirts','Fleecejas','Wandelbroek','Ondergoed','Wandelsokken (2–3 paar)','?Extra shirt voor de nacht','?Merino onderlaag','?Warme laag of lichte donsjas','?Regenjas, poncho of windjack','?Comfortabele broek voor de avond','?Warme sokken voor in het kamp'],
+ 'Tassen':['Reistas of duffel (ca. 55 liter)','Dagrugzak','Drybags of packing cubes','?Klein slotje'],
+ 'Schoenen':['Wandelschoenen met goed profiel','Sandalen, waterschoenen of lichte kampschoenen'],
+ 'Zon en bescherming':['Zonnebrand','Zonnebril','Zonnehoed of pet','Warme muts','Buff','Lippenbalsem met SPF','Insectenwerend middel (DEET)'],
+ 'Drinken en onderweg':['Waterfles of drinkzak (1,5 liter)','?Eigen snacks','?Waterfilter of zuiveringstabletten','?ORS of elektrolyten','?Wandelstokken'],
+ 'Slapen':['?Lakenzak voor in je slaapzak','?Oordopjes','?Slaapmasker'],
+ 'Elektronica':['Mobiele telefoon','Oplaadkabels','Hoofdlamp','Powerbank (max. 27.000 mAh, aantal naar eigen gebruik)','?eSIM','?Camera met één lens','?Drybag voor elektronica'],
+ 'Verzorging':['Toiletspullen','Tandenborstel en tandpasta','Persoonlijke medicatie','Klein EHBO-setje','Handgel','Microvezelhanddoek','Wc-papier of vochtige doekjes','Klein afvalzakje','?Zakdoekjes','?Wegwerp-washandjes','?Biologisch afbreekbare zeep','?Zak voor vuile was'],
+ 'Papieren en geld':['Paspoort en reisdocumenten','Gegevens van je reisverzekering','Contant geld voor fooi en uitgaven (ca. USD 80)','Betaalpas','Noodcontactgegevens']
 }},
 KILI1002:{name:'Kilimanjaro',sub:'De trots van de porters · Machame-route · 10 dagen · 5.895 m.',dep:'2027-02-10',len:10,progLead:'Dag voor dag. Hoogtes en afstanden zijn richtwaarden; je gids past het aan op de groep en het weer.',packNote:'Je grote tas wordt gedragen door de porters en mag maximaal ca. 15 kg wegen; zelf loop je met een dagrugzak.',
  MILES:[
  {o:null,t:'Boeking en aanbetaling',p:'Je plek is vastgelegd. Binnen 72 uur na boeken kun je nog kosteloos annuleren.',i:'✓'},
  {o:null,t:'Welkomstmail',p:'Direct na je boeking ontvang je onze welkomstmail.',i:'✉'},
  {o:-90,t:'Eerste restbetaling (50%)',p:'De helft van het restbedrag, via WeTravel.',i:'€'},
- {o:-42,t:'Je reis gaat door: vragenlijst en paklijst',p:'Je ontvangt de bevestiging, een korte vragenlijst (medisch, dieet, kledingmaat), de paklijst en het trainingsschema.',i:'📝'},
+ {o:-90,app:1,t:'Je reis gaat door: toegang tot de app, vragenlijst en paklijst',p:'Je reis is bevestigd. Je logt in met je persoonlijke code en vindt hier je vragenlijst, de paklijst en het trainingsschema.',i:'📱'},
  {o:-40,t:'WhatsApp-groep',p:'Je komt in de groep met je medereizigers en je reisleider stelt zich voor.',i:'💬'},
  {o:-35,t:'Herinnering vragenlijst',p:'Alleen als je hem nog niet hebt ingevuld.',i:'🔔'},
  {o:-30,t:'Laatste restbetaling',p:'De tweede helft van het restbedrag.',i:'€'},
@@ -363,18 +366,34 @@ const PEOPLE={};
 [['MANG0705',['2WM8','8M3D','9ZJA','B6MS','GG43','HWE5','M6PX','P5BF','PUFH','S5ZW','T8GT','X3H6']]].forEach(([t,l])=>l.forEach(x=>PEOPLE[t+x]=t));
 const niceCode=c=>PEOPLE[c]?PEOPLE[c]+'-'+c.slice(PEOPLE[c].length):c;
 const nameIn=document.getElementById('name'),codeIn=document.getElementById('code');
-const G={get(k,d){try{const v=localStorage.getItem('ce-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ce-'+k,JSON.stringify(v))}catch(e){}}};
+const G={get(k,d){try{const v=localStorage.getItem('ce-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ce-'+k,JSON.stringify(v))}catch(e){}if(G.onset)G.onset(k)}};
 let code='',tripCode='',T=null,MILES=[],TODO=[],DAYS=[],PACK={},done={},packed={};
 const depIn={value:''};
 nameIn.value=G.get('name','');
 function openTrip(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  const tc=PEOPLE[c]||(TRIPS[c]?c:'');if(!tc)return false;code=c;tripCode=tc;T=TRIPS[tc];MILES=T.MILES;TODO=T.TODO;DAYS=T.DAYS;PACK=T.PACK;depIn.value=T.dep;
- done=G.get(code+'-todo',{});packed=G.get(code+'-pack',{});G.set('code',code);codeIn.value=niceCode(code);
+ done=G.get(code+'-todo',{});packed=G.get(code+'-pack',{});if(!G.get(code+'-first','')){const t=today;try{localStorage.setItem('ce-'+code+'-first',JSON.stringify(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')))}catch(e){}}G.set('code',code);codeIn.value=niceCode(code);
  document.getElementById('gate').hidden=true;document.getElementById('tripView').hidden=false;document.getElementById('setup').hidden=false;
  document.getElementById('sub').textContent=T.sub+' Hier zie je waar je staat, wat je al hoort te hebben ontvangen en wat je nog moet regelen.';
  document.getElementById('progLead').textContent=T.progLead;document.getElementById('packNote').textContent=T.packNote;
  try{const u=new URL(location.href);if(u.searchParams.get('code')!==c){u.searchParams.set('code',c);history.replaceState(null,'',u)}}catch(e){}
- applyLook();render();if(!nameIn.value.trim())document.getElementById('setup').open=true;return true}
+ applyLook();render();syncStatus();if(!nameIn.value.trim())document.getElementById('setup').open=true;return true}
+// voortgang per code bewaren in Make (data store) + status uit Excel: zelfde vinkjes op elk toestel
+let syncReady=false,saveT=null,saving=false;
+const syncHook=()=>T&&T.paxForm&&T.paxForm.webhook&&PEOPLE[code]?T.paxForm.webhook:'';
+G.onset=k=>{if(!code||!syncHook())return;if(k===code+'-todo'||k===code+'-pack'){G.set2(code+'-dirty',1);if(syncReady){clearTimeout(saveT);saveT=setTimeout(pushState,1200)}}};
+G.set2=(k,v)=>{try{localStorage.setItem('ce-'+k,JSON.stringify(v))}catch(e){}};
+async function pushState(){const hook=syncHook();if(!hook)return;if(saving){clearTimeout(saveT);saveT=setTimeout(pushState,1500);return}saving=true;const c0=code;
+ try{const r=await fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save',code:niceCode(c0),state:JSON.stringify({todo:done,pack:packed,first:G.get(code+'-first','')})})});if(r.ok&&c0===code)G.set2(code+'-dirty',0)}catch(e){}saving=false}
+async function syncStatus(){syncReady=false;const hook=syncHook();if(!hook){syncReady=true;return}const me=niceCode(code),c0=code;
+ try{const r=await fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'load',code:me})});if(!r.ok||c0!==code){syncReady=true;return}
+  const t=await r.text(),cut=t.indexOf('\u00a7\u00a7');if(cut<0){syncReady=true;return}
+  const stateStr=t.slice(0,cut).trim(),list=t.slice(cut+2);const dirty=G.get(code+'-dirty',0);
+  if(stateStr&&!dirty){try{const st=JSON.parse(stateStr);if(st&&typeof st==='object'){done=st.todo||{};packed=st.pack||{};const lf=G.get(code+'-first','');if(st.first&&(!lf||st.first<lf))G.set2(code+'-first',st.first)}}catch(e){}}
+  const row=list.split(',').find(x=>x.split('|')[0]===me),f=row?(row.split('|')[1]||''):'';
+  [['form','pax',f[0]],['flight','flight',f[1]]].forEach(([todo,k,v])=>{if(v!=='1')return;done[todo]=true;const st=G.get(code+'-'+k,{});if(!st.sent){st.sent=new Date().toISOString();G.set2(code+'-'+k,st)}});
+  G.set2(code+'-todo',done);G.set2(code+'-pack',packed);render();syncReady=true;
+  if(dirty||!stateStr)pushState()}catch(e){syncReady=true}}
 const $=id=>document.getElementById(id);
 function applyLook(){
  const hasHero=!!(T&&T.hero);$('hero').hidden=!hasHero;$('top').classList.toggle('has-hero',hasHero);
@@ -404,8 +423,9 @@ function render(){
 
  // tijdlijn
  let html='',placed=false;
- MILES.forEach(m=>{
-  const d=ok&&m.o!==null?add(dep,m.o):null;
+ const first=G.get(code+'-first','');const fd=first?new Date(first+'T00:00:00'):null;
+ const ML=MILES.map((m,ix)=>{let d=ok&&m.o!==null?add(dep,m.o):null;if(d&&m.app&&fd&&fd<d)d=fd;return {m,d,ix}}).sort((a,b)=>(a.d?a.d.getTime():-1e15)-(b.d?b.d.getTime():-1e15)||a.ix-b.ix);
+ ML.forEach(({m,d})=>{
   const isDone=m.o===null||(d&&d<=today);
   if(!placed&&!isDone){html+='<li class="here"><div class="arrow" aria-hidden="true">➜</div><b>Jij bent hier · '+fmt(today)+'</b></li>';placed=true}
   html+='<li class="'+(isDone?'done':'')+'"><div class="dot" aria-hidden="true">'+(isDone?'✓':m.i)+'</div><div><div class="when">'+(d?fmt(d):'Bij boeking')+'</div><h3>'+esc(m.t)+'</h3><p>'+esc(m.p)+'</p></div></li>';
@@ -427,7 +447,7 @@ function render(){
 
  // paklijst
  let tot=0,got=0;
- document.getElementById('pack').innerHTML=Object.entries(PACK).map(([g,items])=>'<section><h3>'+esc(g)+'</h3>'+items.map(it=>{tot++;const k=g+'|'+it;if(packed[k])got++;return '<label><input type="checkbox" data-k="'+esc(k)+'"'+(packed[k]?' checked':'')+'>'+esc(it)+'</label>'}).join('')+'</section>').join('');
+ document.getElementById('pack').innerHTML=Object.entries(PACK).map(([g,items])=>'<section><h3>'+esc(g)+'</h3>'+items.map(raw=>{const opt=raw[0]==='?',it=opt?raw.slice(1):raw;const k=g+'|'+it;if(!opt){tot++;if(packed[k])got++}return '<label'+(opt?' style="opacity:.85"':'')+'><input type="checkbox" data-k="'+esc(k)+'"'+(packed[k]?' checked':'')+'><span>'+esc(it)+(opt?' <span style="display:inline-block;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid currentColor;border-radius:99px;padding:0 7px;margin-left:4px;vertical-align:1px">optioneel</span>':'')+'</span></label>'}).join('')+'</section>').join('');
  document.getElementById('packCount').textContent=got;document.getElementById('packTotal').textContent=tot;
  const pct=Math.round((nd/TODO.length*0.7+(tot?got/tot:0)*0.3)*100);
  document.getElementById('pct').textContent=pct+'%';
