@@ -86,6 +86,7 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
 .pack h3{font-size:17px;margin-bottom:8px}
 .pack label{display:flex;gap:10px;align-items:center;padding:6px 0;min-height:36px;cursor:pointer;font-size:15px}
 .pack input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+#contactBox a{color:var(--acc2)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 footer{background:var(--navy);color:#cfd8e2;font-size:14px}
 footer a{color:var(--acc2)}
@@ -185,7 +186,7 @@ header.has-hero p{color:#e4eaf0}
  <p id="gateErr" class="note" style="color:var(--acc)"></p>
 </div></section>
 <div id="tripView">
-<nav><div class="scroll"><a href="#zien" id="navZien" hidden>Wat je ziet</a><a href="#tijdlijn">Tijdlijn</a><a href="#todo">To-do's</a><a href="#programma">Programma</a><a href="#paklijst">Paklijst</a><a href="#app">Als app</a></div></nav>
+<nav><div class="scroll"><a href="#zien" id="navZien" hidden>Wat je ziet</a><a href="#tijdlijn">Tijdlijn</a><a href="#todo">To-do's</a><a href="#programma">Programma</a><a href="#paklijst">Paklijst</a><a href="#contact">Contact</a><a href="#app">Als app</a></div></nav>
 
 <main>
 <section class="band galBand" id="zien" hidden><div class="wrap">
@@ -209,7 +210,7 @@ header.has-hero p{color:#e4eaf0}
   <section><h3>iPhone (Safari)</h3><p style="margin:0">1. Open deze pagina in Safari.<br>2. Tik onderin op het deelknopje (vierkant met pijl omhoog).<br>3. Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</p></section>
   <section><h3>Android (Chrome)</h3><p style="margin:0">1. Open deze pagina in Chrome.<br>2. Tik rechtsboven op de drie puntjes.<br>3. Kies <b>Toevoegen aan startscherm</b> (of <b>App installeren</b>).</p></section>
  </div>
- <p class="note">Je reiscode zit in de link, dus de app opent altijd op jouw reis. Je vinkjes worden op je telefoon bewaard. Vink daarom steeds af in de app op je beginscherm: op een iPhone onthoudt Safari ze apart.</p>
+ <p class="note">Je reiscode zit in de link, dus de app opent altijd op jouw reis. Je vinkjes worden bij je persoonlijke code bewaard, dus je ziet ze op elk toestel terug.</p>
 </div></section>
 
 <section class="band" id="todo" style="background:color-mix(in srgb,var(--line) 35%,transparent)"><div class="wrap">
@@ -233,11 +234,17 @@ header.has-hero p{color:#e4eaf0}
  <div class="pack" id="pack"></div>
  <p class="note"><button id="reset" type="button">Alles leegmaken</button></p>
 </div></section>
+
+<section class="band" id="contact"><div class="wrap">
+ <h2>Contact en noodgevallen</h2>
+ <p class="lead">Handig om ook aan je noodcontact thuis door te geven.</p>
+ <div class="pack" id="contactBox"></div>
+</div></section>
 </main>
 </div>
 
 <footer class="band"><div class="wrap">
- Vragen? Mail <b>info@coldember.com</b> of bel/app <b>+31 6 44 63 47 44</b>. Liever even bellen met video: <a href="https://calendly.com/jordy-coldember/30min">plan 15 minuten in</a>.<br>Tot bij het vuur! — Team Cold Ember
+ Vragen? Mail <b>info@coldember.com</b> of bel/app <b>+31 6 44 63 47 44</b>. Liever even bellen met video: <a href="https://calendly.com/jordy-coldember/15-minute-meeting">plan 15 minuten in</a>.<br>Tot bij het vuur! — Team Cold Ember
 </div></footer>
 
 <div id="ff" hidden role="dialog" aria-modal="true" aria-label="Vragenlijst"><div class="ffTop"><b id="ffTitle">Vlucht &amp; verzekering</b><button class="ffX" id="ffClose" type="button">Sluiten</button></div><div class="ffBar"><i id="ffBarI"></i></div><div class="ffBody"><div class="ffIn" id="ffStep"></div></div></div>
@@ -261,6 +268,10 @@ MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pa
   ['img/mang-drakenkam.jpg','De Drakenkam','Het hoogtepunt van de reis','45% 50%'],
   ['img/mang-uitzicht.jpg','Wachten op het licht','We stoppen als het op z\u2019n mooist is','55% 50%']
  ],
+ CONTACT:[
+  ['Noodhulp in Kazachstan','Bij direct gevaar: bel <a href="tel:112">112</a> (algemeen) of <a href="tel:103">103</a> (ambulance). Waarschuw daarna meteen je reisleider.'],
+  ['Hotel in Aktau','Waarschijnlijk het <b>Tengri Hotel</b> (11e microdistrict, gebouw 61). Kan dat niet, dan het <b>ZhanaOtel Hotel</b> (4e microdistrict 84). Welk hotel het wordt, lees je in de laatste mail voor vertrek.']
+ ],
  night:{img:'img/mang-melkweg.jpg',k:'Vier nachten wildkamperen',t:'Slapen onder de Melkweg',p:'Je eigen tent en veldbed, kilometers van elke lichtbron. Als het weer meezit, zie je de Melkweg recht boven het kamp.'},
  MILES:[
  {o:null,t:'Boeking en aanbetaling',p:'Je plek is vastgelegd. De groep is compleet!',i:'✓'},
@@ -280,10 +291,11 @@ MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pa
 ],
  TODO:[
  {id:'form',t:'Deelnemersgegevens invullen',s:'Je naam zoals in je paspoort, paspoortgegevens, adres en hoe we je bereiken. Dat hebben we nodig voor de vergunningen en de boekingen ter plaatse.',o:-60},
- {id:'pass',t:'Paspoort checken',s:'Minimaal 6 maanden geldig na terugkomst. Een visum is voor deze reis niet nodig.',o:-120},
- {id:'flight',t:'Vlucht boeken en gegevens doorgeven',s:'Heenvlucht op 7 mei naar Aktau, meestal via Istanbul. Terugvlucht op 15 mei in de ochtend (je wordt in de nacht van 14 op 15 mei opgehaald). Geboekt? Vul hieronder je vlucht- en verzekeringsgegevens in.',o:-120},
+ {id:'pass',t:'Paspoort checken',s:'Minimaal 6 maanden geldig na vertrek uit Kazachstan. Een visum is met een Nederlands of Belgisch paspoort niet nodig.',o:-120},
+ {id:'flight',t:'Vlucht boeken en gegevens doorgeven',s:'Heenvlucht op 7 mei naar Aktau, meestal via Istanbul. Terugvlucht op 15 mei in de ochtend (je wordt in de nacht van 14 op 15 mei opgehaald). Let op: Istanbul heeft twee vliegvelden (IST en SAW). Zorg dat je op hetzelfde vliegveld overstapt. Geboekt? Vul hieronder je vlucht- en verzekeringsgegevens in.',o:-120},
  {id:'ins',t:'Reisverzekering geregeld',s:'Check dat je polis een afgelegen bestemming en eventuele repatriëring dekt.',o:-90},
- {id:'vac',t:'Vaccinaties checken',s:'Laat je bij de GGD of je huisarts adviseren of je iets nodig hebt voor Kazachstan.',o:-56},
+ {id:'vac',t:'Vaccinaties checken',s:'DTP en hepatitis A worden voor iedereen aangeraden. Vraag bij de GGD, je huisarts of een reiskliniek wat voor jou geldt, ook over hondsdolheid.',o:-56},
+ {id:'eta',t:'QazETA aanvragen (gratis)',s:'De digitale reisregistratie van Kazachstan, via qazeta.kz of de QazETA-app. In mei 2027 nog niet verplicht, maar op het vliegveld van Aktau wordt er al mee gewerkt. Doe het uiterlijk 72 uur voor vertrek. Hij is 180 dagen geldig.',o:-14},
  {id:'sun',t:'Goede zonnebril met polariserende glazen',s:'De zon brandt en reflecteert fel in de woestijn.',o:-21},
  {id:'pack',t:'Paklijst compleet',s:'Gebruik de paklijst hieronder.',o:-7},
  {id:'cash',t:'Fooi in contant geld',s:'Optioneel, richtbedrag €50–60 per persoon voor de lokale crew.',o:-7},
@@ -307,8 +319,8 @@ MANG0705:{name:'Mangystau',flightForm:{formUrl:'https://forms.cloud.microsoft/Pa
  'Zon en bescherming':['Zonnebrand','Zonnebril','Zonnehoed of pet','Warme muts','Buff','Lippenbalsem met SPF','Insectenwerend middel (DEET)'],
  'Drinken en onderweg':['Waterfles of drinkzak (1,5 liter)','?Eigen snacks','?Waterfilter of zuiveringstabletten','?ORS of elektrolyten','?Wandelstokken'],
  'Slapen':['?Lakenzak voor in je slaapzak','?Oordopjes','?Slaapmasker'],
- 'Elektronica':['Mobiele telefoon','Oplaadkabels','Hoofdlamp','Powerbank (max. 27.000 mAh, aantal naar eigen gebruik)','?eSIM','?Camera met één lens','?Drybag voor elektronica'],
- 'Verzorging':['Toiletspullen','Tandenborstel en tandpasta','Persoonlijke medicatie','Klein EHBO-setje','Handgel','Microvezelhanddoek','Wc-papier of vochtige doekjes','Klein afvalzakje','?Zakdoekjes','?Wegwerp-washandjes','?Biologisch afbreekbare zeep','?Zak voor vuile was'],
+ 'Elektronica':['Mobiele telefoon','Oplaadkabels','Hoofdlamp','Powerbank (max. 27.000 mAh of 100 Wh, maximaal 2 per persoon, altijd in je handbagage)','?eSIM','?Camera met één lens','?Drybag voor elektronica'],
+ 'Verzorging':['Toiletspullen','Tandenborstel en tandpasta','Persoonlijke medicatie, in de originele verpakking','Klein EHBO-setje','Handgel','Microvezelhanddoek','Wc-papier of vochtige doekjes','Klein afvalzakje','?Zakdoekjes','?Wegwerp-washandjes','?Biologisch afbreekbare zeep','?Zak voor vuile was'],
  'Papieren en geld':['Paspoort en reisdocumenten','Gegevens van je reisverzekering','Contant geld voor fooi en uitgaven (ca. USD 80)','Betaalpas','Noodcontactgegevens']
 }},
 KILI1002:{name:'Kilimanjaro',sub:'De trots van de porters · Machame-route · 10 dagen · 5.895 m.',dep:'2027-02-10',len:10,progLead:'Dag voor dag. Hoogtes en afstanden zijn richtwaarden; je gids past het aan op de groep en het weer.',packNote:'Je grote tas wordt gedragen door de porters en mag maximaal ca. 15 kg wegen; zelf loop je met een dagrugzak.',
@@ -333,7 +345,7 @@ KILI1002:{name:'Kilimanjaro',sub:'De trots van de porters · Machame-route · 10
  {id:'flight',t:'Vlucht boeken naar Kilimanjaro Airport (JRO)',s:'Aankomst op dag 1, vertrek op dag 10 in de avond. Stuur je vluchtgegevens naar ons.',o:-90},
  {id:'ins',t:'Reisverzekering met hoogtedekking',s:'Zorg dat trekking tot 6.000 meter en bergredding gedekt zijn. Check je polis.',o:-90},
  {id:'vac',t:'Afspraak bij GGD of reisvaccinatiecentrum',s:'Laat je adviseren over vaccinaties en malariapreventie voor Moshi/Arusha. Doe dit 6–8 weken voor vertrek.',o:-56},
- {id:'visa',t:'Visum Tanzania aanvragen',s:'Nederlanders hebben een visum nodig; vraag dit online aan via de officiële site van de Tanzaniaanse immigratiedienst (visa.immigration.go.tz). Check de actuele eisen.',o:-42},
+ {id:'visa',t:'Visum Tanzania aanvragen',s:'Nederlanders en Belgen hebben een visum nodig; vraag dit online aan via de officiële site van de Tanzaniaanse immigratiedienst (visa.immigration.go.tz). Check de actuele eisen.',o:-42},
  {id:'train',t:'Trainen volgens schema',s:'Regelmatig lange wandelingen met hoogtemeters en een rugzak.',o:-30},
  {id:'boots',t:'Bergschoenen ingelopen',s:'Minstens 50 km gelopen voor vertrek.',o:-30},
  {id:'pack',t:'Paklijst compleet',s:'Gebruik de paklijst hieronder.',o:-10},
@@ -361,12 +373,22 @@ KILI1002:{name:'Kilimanjaro',sub:'De trots van de porters · Machame-route · 10
  'Gezondheid en papieren':['Persoonlijke medicatie en klein EHBO-setje','Blarenpleisters','Handgel en vochtige doekjes','Paspoort en visum','Polis van je reisverzekering','Contant geld in USD']
 }}
 };
-// persoonlijke deelnemerscodes: code zonder streepje -> reiscode
-const PEOPLE={};
-[['MANG0705',['2WM8','8M3D','9ZJA','B6MS','GG43','HWE5','M6PX','P5BF','PUFH','S5ZW','T8GT','X3H6']]].forEach(([t,l])=>l.forEach(x=>PEOPLE[t+x]=t));
 const niceCode=c=>PEOPLE[c]?PEOPLE[c]+'-'+c.slice(PEOPLE[c].length):c;
 const nameIn=document.getElementById('name'),codeIn=document.getElementById('code');
 const G={get(k,d){try{const v=localStorage.getItem('ce-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ce-'+k,JSON.stringify(v))}catch(e){}if(G.onset)G.onset(k)}};
+// persoonlijke deelnemerscodes staan NIET in deze broncode: Make controleert een code en geeft alleen de eigen status terug.
+// Een goedgekeurde code wordt op dit toestel onthouden (code zonder streepje -> reiscode).
+const PEOPLE=(()=>{const v=G.get('codes',{});return v&&typeof v==='object'?v:{}})();
+const cleanCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function checkCode(raw){const c=cleanCode(raw);if(PEOPLE[c])return 'ok';
+ const tc=Object.keys(TRIPS).find(t=>c.startsWith(t)&&/^[A-Z0-9]{4,6}$/.test(c.slice(t.length)));const hook=tc&&TRIPS[tc].paxForm&&TRIPS[tc].paxForm.webhook;
+ if(!hook)return 'fout';const nice=tc+'-'+c.slice(tc.length);
+ try{const r=await fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'load',code:nice})});if(!r.ok)return 'net';
+  const t=await r.text(),cut=t.indexOf('\u00a7\u00a7');if(cut<0)return 'net';
+  if(!t.slice(cut+2).split(',').some(x=>x.split('|')[0].trim()===nice))return 'fout';
+  PEOPLE[c]=tc;G.set2('codes',PEOPLE);return 'ok'}catch(e){return 'net'}}
+const CODE_MSG={fout:'Deze code kennen we niet. Check de code in je mail of neem contact met ons op.',net:'We kunnen je code nu niet controleren. Check je internet en probeer het zo nog eens.'};
+async function enter(raw){if(openTrip(raw))return 'ok';const r=await checkCode(raw);if(r==='ok')openTrip(raw);return r}
 let code='',tripCode='',T=null,MILES=[],TODO=[],DAYS=[],PACK={},done={},packed={};
 const depIn={value:''};
 nameIn.value=G.get('name','');
@@ -445,6 +467,9 @@ function render(){
  document.getElementById('prog').innerHTML=DAYS.map((x,i)=>{const d=ok?add(dep,i):null;const isToday=d&&d.getTime()===today.getTime();
   return '<div class="day'+(isToday?' today-day':'')+'"><div><div class="n">'+(i+1)+'</div>'+(d?'<div class="d">'+d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+'</div>':'')+'</div><div><h3>'+esc(x[0])+'</h3>'+(x[2]?'<div class="alt">'+esc(x[2])+'</div>':'')+'<p>'+esc(x[1])+'</p>'+(x[3]?'<div class="ph"><img src="'+esc(x[3])+'" alt="'+esc(x[0])+'" loading="lazy" decoding="async"></div>':'')+'</div></div>'}).join('');
 
+ // contact
+ document.getElementById('contactBox').innerHTML=[['Noodnummer Cold Ember','<a href="tel:+31644634744"><b>+31 6 44 63 47 44</b></a><br>Bellen of <a href="https://wa.me/31644634744" target="_blank" rel="noopener">appen via WhatsApp</a>.']].concat(T.CONTACT||[]).map(x=>'<section><h3>'+esc(x[0])+'</h3><p style="margin:0">'+x[1]+'</p></section>').join('');
+
  // paklijst
  let tot=0,got=0;
  document.getElementById('pack').innerHTML=Object.entries(PACK).map(([g,items])=>'<section><h3>'+esc(g)+'</h3>'+items.map(raw=>{const opt=raw[0]==='?',it=opt?raw.slice(1):raw;const k=g+'|'+it;if(!opt){tot++;if(packed[k])got++}return '<label'+(opt?' style="opacity:.85"':'')+'><input type="checkbox" data-k="'+esc(k)+'"'+(packed[k]?' checked':'')+'><span>'+esc(it)+(opt?' <span style="display:inline-block;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid currentColor;border-radius:99px;padding:0 7px;margin-left:4px;vertical-align:1px">optioneel</span>':'')+'</span></label>'}).join('')+'</section>').join('');
@@ -456,9 +481,9 @@ function render(){
 }
 
 nameIn.addEventListener('input',()=>{G.set('name',nameIn.value);if(T)render()});
-codeIn.addEventListener('change',()=>{if(!openTrip(codeIn.value)){codeIn.value=niceCode(code)}});
+codeIn.addEventListener('change',async()=>{if(await enter(codeIn.value)!=='ok')codeIn.value=niceCode(code)});
 document.getElementById('other').addEventListener('click',()=>{G.set('code','');codeIn.value='';showGate()});
-document.getElementById('gateForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gateCode').value;document.getElementById('gateErr').textContent=openTrip(v)?'':'Deze code kennen we niet. Check de code in je mail of neem contact met ons op.'});
+document.getElementById('gateForm').addEventListener('submit',async e=>{e.preventDefault();const v=document.getElementById('gateCode').value,er=document.getElementById('gateErr'),b=e.target.querySelector('button');er.textContent='Even controleren…';b.disabled=true;const res=await enter(v);b.disabled=false;er.textContent=CODE_MSG[res]||''});
 document.getElementById('checks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;G.set(code+'-todo',done);render()});
 document.getElementById('pack').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;packed[k]=e.target.checked;G.set(code+'-pack',packed);render()});
 const rb=document.getElementById('reset');
@@ -528,6 +553,7 @@ const PAX_Q=[
  {sec:'Tot slot',k:'confirmPhys',q:'Je weet dat dit een fysiek uitdagende expeditie in afgelegen terrein is, en dat je zelf verantwoordelijk bent voor je conditie en een goede verzekering.',h:'',t:'choice',opts:['Ja, ik bevestig'],req:1},
  {sec:'Tot slot',k:'confirmTerms',q:'Je hebt de brochure gelezen en gaat akkoord met de reisvoorwaarden, inclusief wat wel en niet in de prijs zit.',h:'',t:'choice',opts:['Ja, ik bevestig'],req:1}
 ];
+const PRIV='<p class="ffHelp" style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">🔒 Je gegevens gebruiken we alleen voor deze reis. Na de reis verwijderen we ze. We delen ze niet met anderen, behalve wat ons lokale team nodig heeft voor vergunningen, je hotel en je veiligheid.</p>';
 const FORMS={
  flight:{todo:'flight',cfg:'flightForm',title:'Vlucht & verzekering',name:'Flight and Insurance Info',Q:FLIGHT_Q,sentTxt:'✓ Vluchtgegevens verstuurd',startTxt:'Vul je vluchtgegevens in'},
  pax:{todo:'form',cfg:'paxForm',title:'Deelnemersgegevens',name:'Participant Form',Q:PAX_Q,sentTxt:'✓ Deelnemersgegevens verstuurd',startTxt:'Vul je deelnemersgegevens in'}
@@ -558,7 +584,7 @@ function ffVal(q,v){v=String(v||'').trim();if(!q.req&&!v)return '';if(!v)return 
 function ffShow(){const L=ffList();const box=document.getElementById('ffStep');box.parentNode.scrollTop=0;
  if(CUR===FORMS.pax&&!PEOPLE[code]){document.getElementById('ffBarI').style.width='0%';
   box.innerHTML='<p class="ffSec">Eerst even dit</p><h2>Wat is je persoonlijke code?</h2><p class="ffHelp">Iedere deelnemer heeft een eigen code, zodat we je gegevens aan jou kunnen koppelen. Je vindt hem in de mail van Cold Ember, bijv. '+esc(tripCode)+'-K7PQ.</p><input id="ffV" type="text" autocapitalize="characters" placeholder="'+esc(tripCode)+'-...." autocomplete="off" style="text-transform:uppercase;letter-spacing:.06em"><div class="ffErr" id="ffErr"></div><div class="ffNav"><button type="button" class="ffNext" id="ffNext">Verder</button></div>';
-  const go=()=>{const v=document.getElementById('ffV').value;const c=String(v).toUpperCase().replace(/[^A-Z0-9]/g,'');if(PEOPLE[c]&&PEOPLE[c]===tripCode){const keep=ffA;openTrip(c);ffA=Object.assign({},keep,G.get(ffKey(),{}).a||{});ffI=0;ffSave();ffShow()}else document.getElementById('ffErr').textContent='Deze code kennen we niet. Check de mail van Cold Ember of app ons even.'};
+  const go=async()=>{const v=document.getElementById('ffV').value;const c=cleanCode(v);document.getElementById('ffErr').textContent='Even controleren…';const res=await checkCode(c);if(!document.getElementById('ffErr'))return;if(res==='ok'&&PEOPLE[c]===tripCode){const keep=ffA;openTrip(c);ffA=Object.assign({},keep,G.get(ffKey(),{}).a||{});ffI=0;ffSave();ffShow()}else document.getElementById('ffErr').textContent=CODE_MSG[res]||CODE_MSG.fout};
   document.getElementById('ffNext').onclick=go;document.getElementById('ffV').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});return}
  document.getElementById('ffBarI').style.width=Math.min(100,ffI/L.length*100)+'%';
  if(ffI>=L.length)return ffReview();
@@ -567,7 +593,7 @@ function ffShow(){const L=ffList();const box=document.getElementById('ffStep');b
  else if(q.t==='choice')inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt'+(v===o?' on':'')+'" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
  else if(q.t==='area')inp='<textarea id="ffV" placeholder="'+esc(q.ph||'')+'">'+esc(v)+'</textarea>';
  else inp='<input id="ffV" '+(q.t==='date'?'type="date"':q.t==='time'?'type="time"':q.t==='tel'?'type="tel" inputmode="tel"':q.t==='email'?'type="email" inputmode="email" autocapitalize="off"':'type="text"')+(q.t==='country'?' list="ffCountries"':'')+(q.t==='iata'?' maxlength="3" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"':'')+(q.upper?' autocapitalize="characters" style="text-transform:uppercase"':'')+' value="'+esc(v===q.alt?'':v)+'" placeholder="'+esc(q.ph||'')+'" autocomplete="off">';
- box.innerHTML='<p class="ffSec">'+esc(q.sec)+' · '+(ffI+1)+' van '+L.length+'</p><h2>'+esc(q.q)+'</h2>'+(q.h?'<p class="ffHelp">'+q.h+'</p>':'')+inp+'<div class="ffErr" id="ffErr"></div><div class="ffNav">'+(ffI>0?'<button type="button" class="ffBack" id="ffBack">Terug</button>':'')+(q.alt?'<button type="button" class="ffBack" id="ffAlt">'+esc(q.alt)+'</button>':'')+(q.t==='choice'?'':'<button type="button" class="ffNext" id="ffNext">'+(ffI===L.length-1?'Bekijk je antwoorden':'Volgende')+'</button>'+(q.t==='multi'?'':'<span class="ffHint">of druk op Enter</span>'))+'</div>'+(CUR===FORMS.pax&&ffI>0?'<p class="ffHelp" style="margin-top:18px">Je antwoorden worden automatisch bewaard. <a href="#" id="ffLater" style="color:var(--acc2)">Stop en ga later verder</a></p>':'');
+ box.innerHTML='<p class="ffSec">'+esc(q.sec)+' · '+(ffI+1)+' van '+L.length+'</p><h2>'+esc(q.q)+'</h2>'+(q.h?'<p class="ffHelp">'+q.h+'</p>':'')+inp+'<div class="ffErr" id="ffErr"></div><div class="ffNav">'+(ffI>0?'<button type="button" class="ffBack" id="ffBack">Terug</button>':'')+(q.alt?'<button type="button" class="ffBack" id="ffAlt">'+esc(q.alt)+'</button>':'')+(q.t==='choice'?'':'<button type="button" class="ffNext" id="ffNext">'+(ffI===L.length-1?'Bekijk je antwoorden':'Volgende')+'</button>'+(q.t==='multi'?'':'<span class="ffHint">of druk op Enter</span>'))+'</div>'+(CUR===FORMS.pax&&ffI>0?'<p class="ffHelp" style="margin-top:18px">Je antwoorden worden automatisch bewaard. <a href="#" id="ffLater" style="color:var(--acc2)">Stop en ga later verder</a></p>':'')+(ffI===0||q.sec==='Gezondheid'||q.sec==='Paspoort'?PRIV:'');
  box.style.animation='none';box.offsetHeight;box.style.animation='';
  const el=document.getElementById('ffV');if(el){el.focus({preventScroll:true});el.addEventListener('input',()=>{ffA[q.k]=el.value;ffSave()});el.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.t!=='area'){e.preventDefault();ffNext()}})}
  box.querySelectorAll('.ffOpt:not(.ffM)').forEach(b=>b.onclick=()=>{ffA[q.k]=b.dataset.o;ffI++;ffSave();ffShow()});
@@ -582,7 +608,7 @@ function ffReview(){const L=ffList();const box=document.getElementById('ffStep')
  L.forEach((q,i)=>{if(q.sec!==sec){sec=q.sec;rows+='<p class="ffRevH">'+esc(sec)+'</p>'}rows+='<button type="button" data-i="'+i+'"><small>'+esc(q.q)+'</small><span>'+esc(ffNice(q,ffA[q.k]))+'</span><em>Wijzig</em></button>'});
  const what=CUR===FORMS.pax?'je deelnemersgegevens':'je gegevens';
  const head=ffSent?'<p class="ffSec">Ontvangen</p><h2>Dank je! '+(CUR===FORMS.pax?'Je deelnemersgegevens zijn binnen.':'Je gegevens zijn binnen.')+'</h2><p class="ffHelp">Verstuurd op '+esc(new Date(ffSent).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+'. Klopt er iets niet meer? Pas het aan en verstuur opnieuw.</p>':'<p class="ffSec">Bijna klaar</p><h2>Klopt alles?</h2><p class="ffHelp">Tik op een antwoord om het aan te passen. Je persoonlijke code: <b>'+esc(niceCode(code))+'</b>.</p>';
- box.innerHTML=head+'<div class="ffRev">'+rows+'</div><div class="ffErr" id="ffErr"></div><div class="ffNav"><button type="button" class="ffNext" id="ffSend">'+(ffSent?'Opnieuw versturen':'Versturen')+'</button>'+(ffSent?'<button type="button" class="ffBack" id="ffOk">Sluiten</button>':'')+'</div>';
+ box.innerHTML=head+'<div class="ffRev">'+rows+'</div>'+PRIV+'<div class="ffErr" id="ffErr"></div><div class="ffNav"><button type="button" class="ffNext" id="ffSend">'+(ffSent?'Opnieuw versturen':'Versturen')+'</button>'+(ffSent?'<button type="button" class="ffBack" id="ffOk">Sluiten</button>':'')+'</div>';
  box.querySelectorAll('.ffRev button').forEach(b=>b.onclick=()=>{ffI=+b.dataset.i;ffSave();ffShow()});
  document.getElementById('ffSend').onclick=ffSend;const ok=document.getElementById('ffOk');if(ok)ok.onclick=ffClose}
 async function ffSend(){const F=T[CUR.cfg],btn=document.getElementById('ffSend'),er=document.getElementById('ffErr');const L=ffList();
@@ -602,7 +628,7 @@ document.getElementById('ffClose').onclick=ffClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ff').hidden)ffClose()});
 document.getElementById('checks').addEventListener('click',e=>{const b=e.target.closest('.ffBtn');if(b){e.preventDefault();e.stopPropagation();ffOpen(b.dataset.f||'flight')}});
 const urlCode=(()=>{try{const u=new URL(location.href);return u.searchParams.get('code')||u.hash.slice(1)}catch(e){return ''}})();
-if(!openTrip(urlCode)&&!openTrip(G.get('code','')))showGate();
+if(!openTrip(urlCode)&&!openTrip(G.get('code',''))){showGate();const c0=urlCode||G.get('code','');if(c0){const er=document.getElementById('gateErr');document.getElementById('gateCode').value=c0;er.textContent='Even controleren…';enter(c0).then(res=>{er.textContent=CODE_MSG[res]||''})}}
 }
 </script>
 </body>
