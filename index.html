@@ -193,6 +193,28 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
 @media(min-width:760px){#hello{font-size:84px}.hero{min-height:560px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.gal img,.dcard>img,.dcard>svg{transform:none}}
 
+/* op het beginscherm zetten */
+#inst{background:var(--navy2);border-bottom:1px solid var(--hair);padding:calc(14px + var(--st)) 0 14px}
+#inst .wrap{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+#inst img{width:44px;height:44px;border-radius:10px;grid-row:1/3;border:1px solid var(--hair)}
+#inst b{font:600 16px/1.25 Inter,sans-serif;align-self:end}#inst span{font-size:14px;line-height:1.3;color:var(--soft);grid-column:2;align-self:start}
+#inst #instGo{grid-column:3;grid-row:1/3;background:var(--acc);border-color:var(--acc);color:#fff}
+.ask #inst{display:none}
+#inst:not([hidden])~.hero{padding-top:24px}
+#ig{position:fixed;inset:0;z-index:60;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;margin:auto auto 0;padding:24px 22px calc(22px + var(--sb));border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overflow:auto}
+#ig::backdrop{background:rgba(6,28,49,.72)}
+#ig h2{font:600 27px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin-bottom:8px}#ig h2 em{font:italic 400 1.16em/1.1 Fraunces,Georgia,serif;letter-spacing:0;color:light-dark(#DE6A30,#F28F52);white-space:nowrap}#ig>p{margin:0 0 16px;color:var(--mute)}
+#ig .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:light-dark(#efe6d9,#0b2741);margin-bottom:6px}
+#ig .seg button{border:0;background:none;color:var(--ink)}#ig .seg [aria-pressed=true]{background:var(--navy);color:var(--cream)}
+:root:not([data-theme=light]) #ig .seg [aria-pressed=true]{background:light-dark(#061C31,#FBF6EF);color:light-dark(#FBF6EF,#061C31)}
+#ig ol{list-style:none;margin:0;padding:0;counter-reset:s}
+#ig li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:68px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.4}
+#ig li::before{content:counter(s);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:600}
+#ig li small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+#ig li svg{width:30px;height:30px;justify-self:center;fill:none;stroke:var(--acct);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ig .igb{display:grid;gap:10px;margin-top:18px}
+#ig .igb button{min-height:52px}#igNow{background:var(--acc);border-color:var(--acc);color:#fff}
+
 /* vluchtgegevens-vragenlijst */
 .ffBtn{margin-top:10px;background:var(--acc);color:#fff;border-color:var(--acc);font-size:14px;min-height:40px}
 .ffDone{display:inline-block;margin-top:8px;font:600 12px Inter,sans-serif;color:var(--acc)}
@@ -241,6 +263,7 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
 <main id="tripView" hidden>
 <section class="view dark" id="v-reis" aria-label="Reis">
  <form id="nameAsk" hidden><div class="wrap"><label for="nameNew">Hoe mogen we je noemen?</label><div class="nr"><input id="nameNew" autocomplete="given-name" autocapitalize="words" placeholder="Je voornaam"><button type="submit">Opslaan</button></div></div></form>
+ <div id="inst" hidden><div class="wrap"><img src="img/icon-192.png" alt=""><b>Zet als app op je telefoon</b><span>Dan open je hem met één tik</span><button type="button" id="instGo">Zo werkt het</button></div></div>
  <header class="hero" id="top"><img id="heroImg" alt="" fetchpriority="high"><div class="wrap">
   <p id="greet"></p>
   <h1 id="hello"></h1>
@@ -276,10 +299,7 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
  <div class="dark vhead"><div class="wrap"><h2>Hulp nodig?</h2><p>Ons nummer is <b>+31 6 44 63 47 44</b>, ook in noodgevallen onderweg. Geef het door aan je noodcontact thuis.</p><div class="call"><a href="tel:+31644634744">Bellen</a><a href="https://wa.me/31644634744" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
  <div class="wrap help">
   <div id="contactBox"></div>
-  <section><h3>Als app op je telefoon</h3><p>Zet deze pagina op je beginscherm voordat je formulieren invult. Dan staan je antwoorden meteen op de goede plek.</p>
-   <h4>iPhone (Safari)</h4><ol><li>Open deze pagina in Safari.</li><li>Tik op het deelknopje (vierkant met pijl omhoog).</li><li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li></ol>
-   <h4>Android (Chrome)</h4><ol><li>Open deze pagina in Chrome.</li><li>Tik rechtsboven op de drie puntjes.</li><li>Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li></ol>
-   <p class="note">Je code zit in de link, dus de app opent altijd op jouw reis. Je vinkjes worden bij je code bewaard en zie je op elk toestel terug.</p></section>
+  <section id="instHelp"><h3>Als app op je telefoon</h3><p>Zet Cold Ember op je beginscherm, dan open je hem met één tik. Doe dit het liefst voordat je formulieren invult.</p><button type="button" class="ffBtn" id="instGo2">Zo werkt het</button><p class="note">Je vinkjes worden bij je code bewaard en zie je op elk toestel terug.</p></section>
   <section><h3>Jouw gegevens</h3><div class="flds"><label>Je voornaam<input id="name" autocomplete="given-name" placeholder="Bijv. Sanne"></label><label>Je code<input id="code" autocapitalize="characters" autocomplete="off"></label></div>
    <div class="btns"><button id="other" type="button">Uitloggen</button><button id="reset" type="button">Alle vinkjes wissen</button></div></section>
   <section style="border:0"><p>Liever mailen? <a href="mailto:info@coldember.com">info@coldember.com</a><br>Of bespreek het met video: <a href="https://calendly.com/jordy-coldember/15-minute-meeting">plan een gesprek van 15 minuten</a>.</p><p class="note">Tot bij het vuur! Team Cold Ember</p></section>
@@ -294,6 +314,12 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
  <button type="button" role="tab" data-v="paklijst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v9a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19zM9.500 4.500V3.200h5v1.300M9 14h6v6.500"/></svg>Paklijst</button>
  <button type="button" role="tab" data-v="hulp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.300 6.500L4 19.600l1-3.200A8 8 0 0 1 4 12z"/><path d="M9 10.500h6M9 13.500h4"/></svg>Hulp</button>
 </div></nav>
+
+<dialog id="ig" aria-labelledby="igT"><h2 id="igT">Zet Cold Ember op <em>je telefoon</em></h2><p id="igP"></p>
+ <div class="seg"><button type="button" data-os="ios">iPhone</button><button type="button" data-os="android">Android</button></div>
+ <ol data-l="ios"><li><span>Tik op het <b>deelknopje</b><small>Zie je het niet? Tik dan eerst op de drie puntjes.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8.300 7 12 3.300 15.700 7M8 10.500H6.500A1.500 1.500 0 0 0 5 12v7.500A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V12a1.500 1.500 0 0 0-1.500-1.500H16"/></svg></li><li><span>Kies <b>Zet op beginscherm</b><small>Veeg de lijst omhoog. Staat hij er niet? Tik op Meer.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li><li><span>Tik op <b>Voeg toe</b><small>Open de app daarna via het vlammetje op je beginscherm.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.600"/><path d="m8.400 12.200 2.500 2.500 4.800-5.200"/></svg></li></ol>
+ <ol data-l="android" hidden><li><span>Tik op de <b>drie puntjes</b><small>Rechtsboven in Chrome.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v.01M12 12v.01M12 18.500v.01" stroke-width="3.400"/></svg></li><li><span>Kies <b>Toevoegen aan startscherm</b><small>Soms heet het App installeren.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li><li><span>Tik op <b>Installeren</b> of <b>Toevoegen</b><small>Open de app daarna via het vlammetje op je startscherm.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.600"/><path d="m8.400 12.200 2.500 2.500 4.800-5.200"/></svg></li></ol>
+ <div class="igb"><button type="button" id="igNow" hidden>Installeer de app</button><button type="button" id="igX">Sluiten</button><button type="button" id="igNo" style="border:0;background:none;color:var(--mute)">Niet meer tonen op het eerste scherm</button></div></dialog>
 
 <div id="ff" hidden role="dialog" aria-modal="true" aria-label="Vragenlijst"><div class="ffTop"><b id="ffTitle">Vlucht &amp; verzekering</b><button class="ffX" id="ffClose" type="button">Sluiten</button></div><div class="ffBar"><i id="ffBarI"></i></div><div class="ffBody"><div class="ffIn" id="ffStep"></div></div></div>
 <script>
@@ -735,6 +761,22 @@ async function ffSend(){const F=T[CUR.cfg],btn=document.getElementById('ffSend')
 document.getElementById('ffClose').onclick=ffClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ff').hidden)ffClose()});
 document.getElementById('checks').addEventListener('click',e=>{const b=e.target.closest('.ffBtn');if(b){e.preventDefault();e.stopPropagation();ffOpen(b.dataset.f||'flight')}});
+// ---------- als app op het beginscherm ----------
+// iPhone krijgt bewust geen manifest: dan bewaart het icoon de link met de eigen code. Android deelt de opslag met Chrome en opent op de laatste code.
+const UA=navigator.userAgent,isAnd=/android/i.test(UA),isIos=/iphone|ipad|ipod/i.test(UA)||(/macintosh/i.test(UA)&&navigator.maxTouchPoints>1);
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(isAnd){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l)}
+let instEv=null;const instShow=()=>{const app=isApp();$('inst').hidden=app||!(isAnd||isIos)||!!G.get('inst-uit',0);$('instHelp').hidden=app;$('igNow').hidden=!instEv};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instShow()});
+addEventListener('appinstalled',()=>{instEv=null;G.set2('inst-uit',1);if($('ig').open)$('ig').close();instShow()});
+const igOs=o=>{document.querySelectorAll('#ig [data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===o));document.querySelectorAll('#ig [data-l]').forEach(l=>l.hidden=l.dataset.l!==o)};
+const igOpen=()=>{igOs(isAnd?'android':'ios');$('igNo').hidden=$('inst').hidden;$('igP').textContent=/instagram|fban|fbav/i.test(UA)?'Open deze pagina eerst in '+(isAnd?'Chrome':'Safari')+'. Daarna is het drie keer tikken.':'Het is maar drie keer tikken.';$('ig').showModal()};
+$('instGo').addEventListener('click',igOpen);$('instGo2').addEventListener('click',igOpen);
+$('ig').addEventListener('click',e=>{if(e.target===$('ig'))$('ig').close();const b=e.target.closest('[data-os]');if(b)igOs(b.dataset.os)});
+$('igX').addEventListener('click',()=>$('ig').close());
+$('igNo').addEventListener('click',()=>{G.set2('inst-uit',1);$('ig').close();instShow()});
+$('igNow').addEventListener('click',async()=>{const ev=instEv;if(!ev)return;instEv=null;ev.prompt();try{await ev.userChoice}catch(x){}$('ig').close();instShow()});
+instShow();
 const urlCode=(()=>{try{const u=new URL(location.href);return u.searchParams.get('code')||u.hash.slice(1)}catch(e){return ''}})();
 if(!openTrip(urlCode)&&!openTrip(G.get('code',''))){showGate();const c0=urlCode||G.get('code','');if(c0){const er=document.getElementById('gateErr');document.getElementById('gateCode').value=c0;er.textContent='Even controleren…';enter(c0).then(res=>{er.textContent=CODE_MSG[res]||''})}}
 }
