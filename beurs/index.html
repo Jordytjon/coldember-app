@@ -153,7 +153,7 @@ body.isproef .proef{display:block}
       <div class="foto" id="k-foto"><div><span id="k-land"></span><strong id="k-naam"></strong></div></div>
       <div class="feit" id="k-feit"></div>
       <form id="f" novalidate autocomplete="off">
-        <h3>Ontvang je match, het magazine en <em>€ 100 beurskorting</em></h3>
+        <h3>Ontvang je <span data-br>brochures</span>, het magazine en <em>€ 100 beurskorting</em></h3>
         <div class="velden"><div><label for="f-n">Voornaam</label><input id="f-n" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40"></div>
         <div><label for="f-m">E-mailadres</label><input id="f-m" type="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" maxlength="120"></div></div>
         <label class="akk"><input type="checkbox" id="f-ok"><span>Ja, Cold Ember mag mij het magazine en informatie over expedities mailen. Afmelden kan altijd.</span></label>
@@ -173,7 +173,8 @@ body.isproef .proef{display:block}
 <section class="scherm dank" id="s-dank" aria-label="Bedankt"><div class="in">
   <div class="kop"><img class="logo" src="img/logo.png" alt="Cold Ember" draggable="false"></div><div class="duw"></div>
   <h1 id="d-t"></h1>
-  <p class="intro">Je match, het magazine en je code <b>BEURS100</b> (€&nbsp;100 korting, boeken t/m 31&nbsp;januari) komen naar je inbox. Vragen over je reis? We staan hier naast je.</p>
+  <p class="intro"><b>Je uitslag zit zo in je mail. Kijk ook even bij Reclame.</b></p>
+  <p class="intro">Je vindt er je <span data-br>brochures</span>, het magazine en je code <b>BEURS100</b> voor €&nbsp;100 korting (boeken t/m 31&nbsp;januari). Vragen over je reis? We staan hier naast je.</p>
   <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><button class="knop" id="klaar">Klaar <span class="p" aria-hidden="true">✓</span></button><p class="terug" id="d-n"></p></div>
 </div></section>
 
@@ -372,7 +373,7 @@ function uitleg(t,k){const s=(a,o)=>{const g=a.filter(x=>o[x]).map(x=>LBL[x]);re
   return k==='land'?s(ant.land,t.land):k==='wens'?s(ant.wens,t.wens):k==='zwaarte'?`Jij max ${ant.zwaarte}, reis ${komma(t.zwaarte)}`:k==='comfort'?`Jij min ${ant.comfort}, reis ${komma(t.comfort)}`:k==='duur'?(INFO[t.id].dagen||t.dagen+' dagen'):k==='prijs'?`Vanaf ${eur(t.prijs)}${INFO[t.id].pp||' p.p.'}`:REG[t.regio]}
 const komma=n=>String(n).replace('.',',');
 function uitslag(){top_=top3(ant);tel('klaar');if(!top_.length){tel('geen');foto('sil');toon('geen');return}
-  tel('m:'+top_[0].naam);kies=0;$('u-w').open=false;bekijk(0);toon('uit')}
+  tel('m:'+top_[0].naam);kies=0;$('u-w').open=false;document.querySelectorAll('[data-br]').forEach(e=>e.textContent=top_.filter(t=>INFO[t.id].br).length>1?'brochures':INFO[top_[0].id].br?'brochure':'match');bekijk(0);toon('uit')}
 function bekijk(i){kies=i;const t=top_[i],n=INFO[t.id];foto(n.img);
   $('u-nr').textContent=i?`Jouw match nummer ${i+1}`:t.pct<50?'Komt het dichtst in de buurt':'Jouw beste match';
   $('u-naam').textContent=t.naam+' ';const p=document.createElement('i');p.textContent=t.pct+'% match';$('u-naam').appendChild(p);
@@ -394,7 +395,7 @@ function lead(naam,mail){const t=top_[0],kort=s=>s.slice(0,250);
   uitleg:kort(deel(t).filter(d=>d.g).map(d=>`${NAAM[d.k]} ${Math.round(d.v*100)}%`).join(' · ')),
   antwoord:kort(`Landschap: ${ant.land.map(x=>LBL[x]).join(', ')} | Doen: ${ant.wens.map(x=>LBL[x]).join(', ')} | Zwaarte max ${ant.zwaarte} | Comfort min ${ant.comfort} | Duur: ${ant.duur.join(',')} | Budget: ${ant.prijs||'onbekend'} | Regio: ${ant.regio.join(',')}`),
   brochure:INFO[t.id].br?HEYZINE+INFO[t.id].br+'.html':'',bron:'beurs-tablet'};
-  l.lid=JSON.stringify({email_address:mail,status_if_new:'subscribed',status:'subscribed',merge_fields:{FNAME:naam,MATCH:l.match,MATCHPCT:l.matchpct,MATCH23:l.match23,UITLEG:l.uitleg,ANTWOORD:l.antwoord,BRON:l.bron,BROCHURE:l.brochure}});
+  l.lid=JSON.stringify({email_address:mail,status_if_new:'subscribed',status:'subscribed',merge_fields:{FNAME:naam,MATCH:l.match,MATCHPCT:l.matchpct,MATCH23:l.match23,MATCH2:top_[1]?`${top_[1].naam} (${INFO[top_[1].id].land})`:'',MATCH3:top_[2]?`${top_[2].naam} (${INFO[top_[2].id].land})`:'',UITLEG:l.uitleg,ANTWOORD:l.antwoord,BRON:l.bron,BROCHURE:l.brochure}});
   return l}
 $('f').addEventListener('submit',e=>{e.preventDefault();
   const n=$('f-n').value.trim(),m=$('f-m').value.replace(/\s+/g,'').toLowerCase();
@@ -423,7 +424,8 @@ async function stuur(){
     else{l.pogingen=(l.pogingen||0)+1;laatst='Niet aangekomen ('+(j&&j.fout||r.status)+')';schrijf()}
   }}catch(e){laatst='Geen verbinding, de aanmeldingen staan veilig op de tablet'}
   bezig=false;if(scherm==='stand')stand()}
-addEventListener('online',stuur);setInterval(stuur,300000);
+addEventListener('online',()=>setTimeout(stuur,1500));setInterval(stuur,30000);setTimeout(stuur,2500); /* ook meteen bij openen, bij terugkomen en elke 30 seconden */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(stuur,1500)});
 
 /* ===== vanzelf terug naar het startscherm ===== */
 ['pointerdown','keydown','input','wheel'].forEach(t=>addEventListener(t,()=>{actief=Date.now()},{passive:true}));
