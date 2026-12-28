@@ -1,0 +1,24 @@
+{
+ "name": "Cold Ember Reistest",
+ "short_name": "Reistest",
+ "lang": "nl",
+ "id": "/beurs/",
+ "start_url": "/beurs/",
+ "scope": "/beurs/",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#061C31",
+ "theme_color": "#061C31",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
