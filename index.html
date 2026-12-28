@@ -33,17 +33,16 @@ a{color:var(--acct)}
 .dark a{color:var(--acc2)}
 
 /* toegang met code */
-#gate{min-height:100vh;min-height:100dvh;display:grid;align-items:end;position:relative;isolation:isolate;color:var(--cream);background:var(--navy)}
-#gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#gate::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,28,49,.1) 20%,rgba(6,28,49,.92) 78%)}
-#gate .in{padding:0 var(--pad) calc(40px + var(--sb));width:100%;max-width:560px;margin:0 auto}
-#gate h1{font-size:clamp(40px,12vw,60px)}
-#gate p{color:var(--soft);margin:12px 0 22px}
-#gateForm{display:flex;gap:10px;flex-wrap:wrap}
-#gateForm input{flex:1 1 100%;font:500 17px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--hair);min-height:52px;background:rgba(6,28,49,.6);color:var(--cream)}
-#gateForm input::placeholder{color:#8fa0b1}
-#gateForm button{flex:1;min-height:52px;background:var(--acc);border-color:var(--acc);color:#fff}
-#gate #gateErr{color:var(--acc2);font-size:14px;min-height:22px;margin:12px 0 0}
+#gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:var(--cream);background:var(--navy)}
+#gate .in{width:100%;max-width:400px;padding:calc(32px + var(--st)) 28px calc(56px + var(--sb))}
+#gate h1{margin:0 0 56px;display:grid;justify-items:center}
+#gate h1 img{width:min(58vw,230px);height:auto;display:block}
+#gateForm{display:grid;gap:12px}
+#gateForm label{text-align:center;color:var(--soft);font-size:16px;margin-bottom:4px}
+#gateForm input{width:100%;font:500 18px Inter,sans-serif;letter-spacing:.04em;text-align:center;padding:12px 14px;border-radius:10px;border:1px solid #35536f;min-height:56px;background:var(--navy2);color:var(--cream);text-transform:uppercase}
+#gateForm input::placeholder{color:#7d91a5;text-transform:none;font-weight:400;letter-spacing:0}
+#gateForm button{min-height:56px;font-size:16px;background:var(--acc);border-color:var(--acc);color:#fff}
+#gateErr{color:var(--acc2);font-size:14.5px;min-height:44px;margin:14px 0 0;text-align:center}
 
 /* schermen en tabbalk */
 .view{min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--bar) + var(--sb) + 28px)}
@@ -71,8 +70,14 @@ a{color:var(--acct)}
 @keyframes kb{from{transform:scale(1.09)}}
 .hero .wrap{width:100%}
 #hello{font-size:calc(min(100vw,620px)*var(--fs,.165));letter-spacing:-.02em;line-height:.98}
-#greet{margin:0 0 6px;font-weight:500;color:#e6ebf1}
-#greet button{min-height:0;padding:0;border:0;background:none;color:var(--cream);text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:16px}
+#greet{margin:0 0 4px;font:600 clamp(30px,8.6vw,42px)/1.1 Fraunces,serif;color:var(--cream);text-shadow:0 1px 18px rgba(6,28,49,.55)}
+#nameAsk{background:var(--navy2);border-bottom:1px solid var(--hair);padding:calc(22px + var(--st)) 0 22px}
+#nameAsk label{display:block;font:600 27px/1.15 Fraunces,serif;margin-bottom:12px}
+#nameAsk .nr{display:flex;gap:10px}
+#nameAsk input{flex:1;font:500 18px Inter,sans-serif;min-height:54px;padding:10px 14px;border-radius:10px;border:2px solid var(--acc2);background:var(--navy);color:var(--cream)}
+#nameAsk input::placeholder{color:#8fa0b1}
+#nameAsk button{min-height:54px;background:var(--acc);border-color:var(--acc);color:#fff}
+.ask .hero{min-height:min(56vh,480px);padding-top:24px}
 #days{font:italic 400 clamp(27px,8vw,38px)/1.15 Fraunces,serif;color:var(--acc2);margin:8px 0 0;font-variant-numeric:lining-nums tabular-nums}
 #sub{color:var(--soft);margin:10px 0 0;max-width:440px}
 .next{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:4px 16px;align-items:start;padding-top:6px;padding-bottom:6px}
@@ -185,7 +190,7 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-@media(min-width:760px){#hello{font-size:104px}.hero{min-height:560px}}
+@media(min-width:760px){#hello{font-size:84px}.hero{min-height:560px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.gal img,.dcard>img,.dcard>svg{transform:none}}
 
 /* vluchtgegevens-vragenlijst */
@@ -227,15 +232,15 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
 </style>
 </head>
 <body>
-<section id="gate" hidden><img src="img/mang-melkweg.jpg" alt=""><div class="in">
- <h1>Welkom bij Cold Ember</h1>
- <p>Vul je persoonlijke code in. Dan zie je hoe ver je bent, wat je nog moet regelen en wat je gaat beleven.</p>
- <form id="gateForm"><input id="gateCode" autocapitalize="characters" autocomplete="off" aria-label="Je persoonlijke code" placeholder="Bijv. MANG0705-K7PQ4X" spellcheck="false"><button type="submit">Naar mijn reis</button></form>
+<section id="gate" hidden><div class="in">
+ <h1><img src="img/logo.png" alt="Cold Ember"></h1>
+ <form id="gateForm"><label for="gateCode">Vul je persoonlijke code in</label><input id="gateCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Bijv. MANG0705-K7PQ4X"><button type="submit">Naar mijn reis</button></form>
  <p id="gateErr" role="status"></p>
 </div></section>
 
 <main id="tripView" hidden>
 <section class="view dark" id="v-reis" aria-label="Reis">
+ <form id="nameAsk" hidden><div class="wrap"><label for="nameNew">Hoe mogen we je noemen?</label><div class="nr"><input id="nameNew" autocomplete="given-name" autocapitalize="words" placeholder="Je voornaam"><button type="submit">Opslaan</button></div></div></form>
  <header class="hero" id="top"><img id="heroImg" alt="" fetchpriority="high"><div class="wrap">
   <p id="greet"></p>
   <h1 id="hello"></h1>
@@ -428,15 +433,15 @@ async function checkCode(raw){const c=cleanCode(raw);if(PEOPLE[c])return 'ok';
  if(!hook)return 'fout';const nice=tc+'-'+c.slice(tc.length);
  try{const r=await fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'load',code:nice})});if(!r.ok)return 'net';
   const t=await r.text(),cut=t.indexOf('\u00a7\u00a7');if(cut<0)return 'net';
-  if(!t.slice(cut+2).split(',').some(x=>x.split('|')[0].trim()===nice))return 'fout';
-  PEOPLE[c]=tc;G.set2('codes',PEOPLE);return 'ok'}catch(e){return 'net'}}
+  const own=t.slice(cut+2).split(',').map(x=>x.trim().split('|')).find(x=>x[0]===nice);if(!own)return 'fout';
+  if(own[2])G.set2(c+'-xname',own[2]);PEOPLE[c]=tc;G.set2('codes',PEOPLE);return 'ok'}catch(e){return 'net'}}
 const CODE_MSG={fout:'Deze code kennen we niet. Check de code in je mail of neem contact met ons op.',net:'We kunnen je code nu niet controleren. Check je internet en probeer het zo nog eens.'};
 async function enter(raw){if(openTrip(raw))return 'ok';const r=await checkCode(raw);if(r==='ok')openTrip(raw);return r}
 let code='',tripCode='',T=null,MILES=[],TODO=[],DAYS=[],PACK={},done={},packed={};
 const depIn={value:''};
 nameIn.value=G.get('name','');
 function openTrip(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- const tc=PEOPLE[c]||(TRIPS[c]?c:'');if(!tc)return false;code=c;tripCode=tc;T=TRIPS[tc];MILES=T.MILES;TODO=T.TODO;DAYS=T.DAYS;PACK=T.PACK;depIn.value=T.dep;
+ const tc=PEOPLE[c]||(TRIPS[c]?c:'');if(!tc)return false;code=c;tripCode=tc;T=TRIPS[tc];MILES=T.MILES;TODO=T.TODO;DAYS=T.DAYS;PACK=T.PACK;depIn.value=T.dep;nameIn.value=G.get(c+'-name','')||G.get(c+'-xname','')||G.get('name','');
  done=G.get(code+'-todo',{});packed=G.get(code+'-pack',{});if(!G.get(code+'-first','')){const t=today;try{localStorage.setItem('ce-'+code+'-first',JSON.stringify(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')))}catch(e){}}G.set('code',code);codeIn.value=niceCode(code);
  const fresh=openViews();
  document.getElementById('sub').textContent=T.sub.split(' \u00b7 ').join(', ');
@@ -455,7 +460,8 @@ async function syncStatus(){syncReady=false;const hook=syncHook();if(!hook){sync
   const t=await r.text(),cut=t.indexOf('\u00a7\u00a7');if(cut<0){syncReady=true;return}
   const stateStr=t.slice(0,cut).trim(),list=t.slice(cut+2);const dirty=G.get(code+'-dirty',0);
   if(stateStr&&!dirty){try{const st=JSON.parse(stateStr);if(st&&typeof st==='object'){done=st.todo||{};packed=st.pack||{};const lf=G.get(code+'-first','');if(st.first&&(!lf||st.first<lf))G.set2(code+'-first',st.first)}}catch(e){}}
-  const row=list.split(',').find(x=>x.split('|')[0]===me),f=row?(row.split('|')[1]||''):'';
+  const row=list.split(',').find(x=>x.split('|')[0]===me),f=row?(row.split('|')[1]||''):'',nm=row?(row.split('|')[2]||'').trim():'';
+  if(nm){G.set2(code+'-xname',nm);if(!G.get(code+'-name',''))nameIn.value=nm}
   [['form','pax',f[0]],['flight','flight',f[1]]].forEach(([todo,k,v])=>{if(v!=='1')return;done[todo]=true;const st=G.get(code+'-'+k,{});if(!st.sent){st.sent=new Date().toISOString();G.set2(code+'-'+k,st)}});
   G.set2(code+'-todo',done);G.set2(code+'-pack',packed);render();syncReady=true;
   if(dirty||!stateStr)pushState()}catch(e){syncReady=true}}
@@ -502,8 +508,8 @@ function render(){
  const dep=new Date(depIn.value+'T00:00:00');const ok=!isNaN(dep);
  const n=nameIn.value.trim();
  if(uiFor!==code){uiFor=code;openTodo.clear();openTodo.seen=0;openPack.clear();routeFor='';progFor='';progInit='';packFor='';counted='';$('pack').classList.remove('hide');$('packHide').setAttribute('aria-pressed','false')}
- $('hello').textContent=T.name;$('top').style.setProperty('--fs',T.name.length>10?.148:.172);
- setH($('greet'),n?'Hoi '+esc(n)+',':'Welkom! <button type="button" data-name>Hoe heet je?</button>');
+ $('hello').textContent=T.name;$('top').style.setProperty('--fs',T.name.length>10?.128:.142);
+ $('greet').textContent=n?'Hoi '+n+',':'';$('greet').hidden=!n;$('nameAsk').hidden=!!n;$('v-reis').classList.toggle('ask',!n);
  const diff=ok?Math.round((dep-today)/864e5):null;
  const dTxt=k=>k>1?'Nog '+k+' dagen':k===1?'Morgen vertrek je':k>-T.len?'Dag '+(1-k)+' van je expeditie':'Expeditie volbracht';
  if(!ok)$('days').textContent='';
@@ -577,12 +583,12 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(
 addEventListener('resize',()=>{if(view==='programma')depthProg();if(view==='reis')depthGal()});
 const morph=fn=>{if(document.startViewTransition&&!RM)document.startViewTransition(fn);else fn()};
 $('next').addEventListener('click',e=>{const f=e.target.closest('.ffBtn'),s=e.target.closest('[data-see]');if(f)ffOpen(f.dataset.f||'flight');else if(s){openTodo.add(s.dataset.see);$('checks')._h='';render();go('regelen',{top:1})}});
-$('greet').addEventListener('click',e=>{if(e.target.closest('[data-name]')){go('hulp');nameIn.scrollIntoView({block:'center'});nameIn.focus({preventScroll:true})}});
 $('checks').addEventListener('click',e=>{const h=e.target.closest('.tdh');if(!h)return;const t=h.parentNode,id=t.dataset.t,o=!openTodo.has(id);o?openTodo.add(id):openTodo.delete(id);t.classList.toggle('open',o);h.setAttribute('aria-expanded',o);$('checks')._h=''});
 $('pack').addEventListener('toggle',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g)e.target.open?openPack.add(g):openPack.delete(g)},true);
 $('packHide').addEventListener('click',()=>{const on=$('pack').classList.toggle('hide');$('packHide').setAttribute('aria-pressed',on);$('packHide').textContent=on?'Toon alles':'Verberg wat al in de tas zit'});
 
-nameIn.addEventListener('input',()=>{G.set('name',nameIn.value);if(T)render()});
+nameIn.addEventListener('input',()=>{G.set('name',nameIn.value);if(code)G.set2(code+'-name',nameIn.value);if(T)render()});
+$('nameAsk').addEventListener('submit',e=>{e.preventDefault();const v=$('nameNew').value.trim();if(!v){$('nameNew').focus();return}$('nameNew').blur();nameIn.value=v;G.set('name',v);G.set2(code+'-name',v);morph(render)});
 codeIn.addEventListener('change',async()=>{if(await enter(codeIn.value)!=='ok')codeIn.value=niceCode(code)});
 document.getElementById('other').addEventListener('click',()=>{G.set('code','');codeIn.value='';showGate()});
 document.getElementById('gateForm').addEventListener('submit',async e=>{e.preventDefault();const v=document.getElementById('gateCode').value,er=document.getElementById('gateErr'),b=e.target.querySelector('button');er.textContent='Even controleren…';b.disabled=true;const res=await enter(v);b.disabled=false;er.textContent=CODE_MSG[res]||''});
@@ -666,7 +672,7 @@ function ffTodoBtn(id){for(const f in FORMS){const F=FORMS[f];if(F.todo===id&&T[
 function ffList(){return CUR.Q.filter(q=>!q.if||q.if(ffA))}
 function ffOpen(f){CUR=FORMS[f]||FORMS.flight;const F=T[CUR.cfg];if(!F)return;const st=G.get(ffKey(),{});ffA=st.a||{};ffSent=st.sent||null;ffWarned={};
  const other=G.get(code+'-'+(f==='pax'?'flight':'pax'),{}).a||{};
- if(f==='pax'){if(!ffA.fullName&&other.name)ffA.fullName=other.name;if(!ffA.callName){const n=G.get('name','');if(n)ffA.callName=n}}
+ if(f==='pax'){if(!ffA.fullName&&other.name)ffA.fullName=other.name;if(!ffA.callName){const n=nameIn.value.trim();if(n)ffA.callName=n}}
  else{if(!ffA.name&&other.fullName)ffA.name=other.fullName;if(!ffA.name){const n=G.get('name','');if(n)ffA.name=n}}
  CUR.Q.forEach(q=>{if(q.def&&!ffA[q.k]&&F[q.def])ffA[q.k]=F[q.def];if(q.dflt&&!ffA[q.k])ffA[q.k]=q.dflt});
  document.getElementById('ffTitle').textContent=CUR.title;
