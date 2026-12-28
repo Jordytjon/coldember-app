@@ -241,7 +241,10 @@ input:focus-visible+i{outline:3px solid var(--acc2);outline-offset:3px}
 #ff .ffNav{display:flex;gap:10px;margin-top:22px;align-items:center;flex-wrap:wrap}
 #ff .ffNext{background:var(--acc);border-color:var(--acc);color:#fff;padding:0 22px}
 #ff .ffBack{background:transparent;color:#FBF6EF;border-color:rgba(251,246,239,.25)}
+#ff input::placeholder{text-transform:none;letter-spacing:0}
 #ff .ffHint{color:rgba(251,246,239,.45);font-size:12px;margin-left:auto}
+@media(hover:none){#ff .ffHint{display:none}}
+@media(max-width:430px){#ff .ffNav:has(#ffAlt){gap:8px}#ff .ffNav:has(#ffAlt) button{padding:0 11px}}
 #ff .ffOpts{display:grid;gap:10px}
 #ff .ffOpt{text-align:left;background:rgba(251,246,239,.06);color:#FBF6EF;border:1px solid rgba(251,246,239,.25);min-height:52px;font-size:17px}
 #ff .ffOpt.on{border-color:var(--acc);background:rgba(222,106,48,.18)}
@@ -630,17 +633,17 @@ const COUNTRIES='Afghanistan,Albanië,Algerije,Andorra,Angola,Argentinië,Armeni
 const FLIGHT_Q=[
  {sec:'Jouw gegevens',k:'name',q:'Wat is je volledige naam?',h:'Zoals hij in je paspoort staat.',t:'text',ph:'Voor- en achternaam',req:1},
  {sec:'Heenreis',k:'outAir',q:'Met welke maatschappij(en) vlieg je heen?',h:'Meerdere? Zet er een komma tussen.',t:'text',ph:'Bijv. Turkish Airlines',req:1},
- {sec:'Heenreis',k:'outFrom',q:'Vanaf welk vliegveld vertrek je?',h:IATA,t:'iata',ph:'AMS',req:1},
- {sec:'Heenreis',k:'outVia',q:'Heb je een overstap? Zo ja, waar?',h:'Codes in de volgorde van je reis, bijv. IST. Geen overstap? Vul “Nee” in.',t:'text',ph:'IST of Nee',req:1},
- {sec:'Heenreis',k:'outTo',q:'Op welk vliegveld kom je aan?',h:IATA,t:'iata',ph:'SCO',req:1,def:'arr'},
+ {sec:'Heenreis',k:'outFrom',q:'Vanaf welk vliegveld vertrek je?',h:IATA,t:'iata',ph:'Bijv. AMS',req:1},
+ {sec:'Heenreis',k:'outVia',q:'Wat is de code van je tussenstap?',h:'De drieletterige code van het vliegveld waar je overstapt (staat op je ticket). Meerdere? Zet er een komma tussen.',t:'via',ph:'Bijv. SAW',req:1,alt:'Geen tussenstap'},
+ {sec:'Heenreis',k:'outTo',q:'Op welk vliegveld kom je aan?',h:IATA,t:'iata',ph:'Bijv. SCO',req:1,def:'arr'},
  {sec:'Heenreis',k:'outDate',q:'Op welke datum land je?',h:'De lokale aankomstdatum op je laatste vliegveld.',t:'date',req:1},
  {sec:'Heenreis',k:'outTime',q:'Hoe laat land je?',h:'Lokale tijd, 24-uursnotatie.',t:'time',req:1},
  {sec:'Terugreis',k:'retAir',q:'Met welke maatschappij(en) vlieg je terug?',h:'Meerdere? Zet er een komma tussen.',t:'text',ph:'Bijv. Turkish Airlines',req:1},
- {sec:'Terugreis',k:'retFrom',q:'Vanaf welk vliegveld vlieg je terug?',h:IATA,t:'iata',ph:'SCO',req:1,def:'retDep'},
+ {sec:'Terugreis',k:'retFrom',q:'Vanaf welk vliegveld vlieg je terug?',h:IATA,t:'iata',ph:'Bijv. SCO',req:1,def:'retDep'},
  {sec:'Terugreis',k:'retDate',q:'Op welke datum vertrek je?',h:'De lokale vertrekdatum op je eerste vliegveld.',t:'date',req:1},
  {sec:'Terugreis',k:'retTime',q:'Hoe laat vertrekt je vlucht?',h:'Lokale tijd, 24-uursnotatie.',t:'time',req:1},
- {sec:'Terugreis',k:'retVia',q:'Heb je een overstap? Zo ja, waar?',h:'Codes in de volgorde van je reis. Geen overstap? Vul “Nee” in.',t:'text',ph:'IST of Nee',req:1},
- {sec:'Terugreis',k:'retTo',q:'Op welk vliegveld kom je thuis aan?',h:IATA,t:'iata',ph:'AMS',req:1},
+ {sec:'Terugreis',k:'retVia',q:'Wat is de code van je tussenstap op de terugreis?',h:'De drieletterige code van het vliegveld waar je overstapt (staat op je ticket). Meerdere? Zet er een komma tussen.',t:'via',ph:'Bijv. SAW',req:1,alt:'Geen tussenstap'},
+ {sec:'Terugreis',k:'retTo',q:'Op welk vliegveld kom je thuis aan?',h:IATA,t:'iata',ph:'Bijv. AMS',req:1},
  {sec:'Verzekering',k:'insOk',q:'Heb je al een reis- en noodverzekering voor deze reis?',h:'Die moet de activiteiten van de expeditie dekken, plus spoedeisende medische hulp, evacuatie en repatriëring.',t:'choice',opts:['Ja','Nee, nog niet'],req:1},
  {sec:'Verzekering',k:'insName',q:'Bij welke verzekeraar zit je?',h:'De maatschappij van je reis- en noodverzekering.',t:'text',ph:'Bijv. Allianz',req:1,if:a=>a.insOk==='Ja'},
  {sec:'Verzekering',k:'insTel',q:'Wat is het 24/7 alarmnummer van je verzekeraar?',h:'Het internationale nummer, beginnend met + en de landcode. Staat meestal op je verzekeringspas of in de app van je verzekeraar.',t:'tel',ph:'+31 ...',req:1,alt:'Weet ik niet',if:a=>a.insOk==='Ja'},
@@ -708,6 +711,7 @@ function ffClose(){ffSave();document.getElementById('ff').hidden=true;document.b
 const ffRet=()=>{const F=T[CUR.cfg]||{};if(F.ret)return new Date(F.ret+'T12:00:00');const d=new Date(T.dep+'T12:00:00');d.setDate(d.getDate()+14);return d};
 function ffVal(q,v){v=String(v||'').trim();if(!q.req&&!v)return '';if(!v)return q.t==='multi'?'Kies minstens één optie.':'Vul dit even in om verder te gaan.';if(q.alt&&v===q.alt)return '';
  if(q.t==='iata'&&!/^[A-Za-z]{3}$/.test(v))return 'Gebruik precies drie letters, bijv. AMS.';
+ if(q.t==='via'&&!/^[A-Z]{3}(, [A-Z]{3})*$/.test(v))return 'Gebruik de drieletterige code, bijv. SAW. Geen tussenstap? Tik op de knop.';
  if(q.t==='time'&&!/^\d{1,2}:\d{2}$/.test(v))return 'Gebruik de notatie uu:mm, bijv. 14:30.';
  if(q.t==='tel'&&!/^\+[\d\s()-]{6,}$/.test(v))return 'Begin met + en de landcode, bijv. +31 6 ...';
  if(q.t==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'Dit lijkt geen geldig e-mailadres.';
@@ -726,7 +730,7 @@ function ffShow(){const L=ffList();const box=document.getElementById('ffStep');b
  if(q.t==='multi'){const sel=String(v||'').split('; ').filter(Boolean);inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt ffM'+(sel.includes(o)?' on':'')+'" data-o="'+esc(o)+'">'+(sel.includes(o)?'✓ ':'')+esc(o)+'</button>').join('')+'</div>'}
  else if(q.t==='choice')inp='<div class="ffOpts">'+q.opts.map(o=>'<button type="button" class="ffOpt'+(v===o?' on':'')+'" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
  else if(q.t==='area')inp='<textarea id="ffV" placeholder="'+esc(q.ph||'')+'">'+esc(v)+'</textarea>';
- else inp='<input id="ffV" '+(q.t==='date'?'type="date"':q.t==='time'?'type="time"':q.t==='tel'?'type="tel" inputmode="tel"':q.t==='email'?'type="email" inputmode="email" autocapitalize="off"':'type="text"')+(q.t==='country'?' list="ffCountries"':'')+(q.t==='iata'?' maxlength="3" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"':'')+(q.upper?' autocapitalize="characters" style="text-transform:uppercase"':'')+' value="'+esc(v===q.alt?'':v)+'" placeholder="'+esc(q.ph||'')+'" autocomplete="off">';
+ else inp='<input id="ffV" '+(q.t==='date'?'type="date"':q.t==='time'?'type="time"':q.t==='tel'?'type="tel" inputmode="tel"':q.t==='email'?'type="email" inputmode="email" autocapitalize="off"':'type="text"')+(q.t==='country'?' list="ffCountries"':'')+(q.t==='via'?' autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em"':'')+(q.t==='iata'?' maxlength="3" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"':'')+(q.upper?' autocapitalize="characters" style="text-transform:uppercase"':'')+' value="'+esc(v===q.alt?'':v)+'" placeholder="'+esc(q.ph||'')+'" autocomplete="off">';
  box.innerHTML='<p class="ffSec">'+esc(q.sec)+' · '+(ffI+1)+' van '+L.length+'</p><h2>'+esc(q.q)+'</h2>'+(q.h?'<p class="ffHelp">'+q.h+'</p>':'')+inp+'<div class="ffErr" id="ffErr"></div><div class="ffNav">'+(ffI>0?'<button type="button" class="ffBack" id="ffBack">Terug</button>':'')+(q.alt?'<button type="button" class="ffBack" id="ffAlt">'+esc(q.alt)+'</button>':'')+(q.t==='choice'?'':'<button type="button" class="ffNext" id="ffNext">'+(ffI===L.length-1?'Bekijk je antwoorden':'Volgende')+'</button>'+(q.t==='multi'?'':'<span class="ffHint">of druk op Enter</span>'))+'</div>'+(CUR===FORMS.pax&&ffI>0?'<p class="ffHelp" style="margin-top:18px">Je antwoorden worden automatisch bewaard. <a href="#" id="ffLater" style="color:var(--acc2)">Stop en ga later verder</a></p>':'')+(ffI===0||q.sec==='Gezondheid'||q.sec==='Paspoort'?PRIV:'');
  box.style.animation='none';box.offsetHeight;box.style.animation='';
  const el=document.getElementById('ffV');if(el){el.focus({preventScroll:true});el.addEventListener('input',()=>{ffA[q.k]=el.value;ffSave()});el.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.t!=='area'){e.preventDefault();ffNext()}})}
@@ -735,7 +739,7 @@ function ffShow(){const L=ffList();const box=document.getElementById('ffStep');b
   if(sel.includes(o))sel=sel.filter(x=>x!==o);else{sel=q.excl&&o===q.excl?[o]:sel.filter(x=>x!==q.excl).concat(o)}
   ffA[q.k]=q.opts.filter(x=>sel.includes(x)).join('; ');ffSave();const keep=box.parentNode.scrollTop;ffShow();box.parentNode.scrollTop=keep});
  const n=document.getElementById('ffNext');if(n)n.onclick=ffNext;const al=document.getElementById('ffAlt');if(al)al.onclick=()=>{ffA[q.k]=q.alt;ffI++;ffSave();ffShow()};const bk=document.getElementById('ffBack');if(bk)bk.onclick=()=>{ffI--;ffSave();ffShow()};const lt=document.getElementById('ffLater');if(lt)lt.onclick=e=>{e.preventDefault();ffClose()}}
-function ffNext(){const q=ffList()[ffI];const el=document.getElementById('ffV');let v=(el&&q.t!=='multi')?el.value:ffA[q.k];if(q.t==='iata'||q.upper)v=String(v||'').trim().toUpperCase();
+function ffNext(){const q=ffList()[ffI];const el=document.getElementById('ffV');let v=(el&&q.t!=='multi')?el.value:ffA[q.k];if(q.t==='iata'||q.upper)v=String(v||'').trim().toUpperCase();if(q.t==='via'){v=String(v||'').trim();v=/^(nee|geen\b.*|n\.?v\.?t\.?|direct)$/i.test(v)?q.alt:v.toUpperCase().split(/[^A-Z]+/).filter(Boolean).join(', ')}
  const err=ffVal(q,v);if(err){document.getElementById('ffErr').textContent=err;return}ffA[q.k]=typeof v==='string'?v.trim():v;ffI++;ffSave();ffShow()}
 const ffNice=(q,v)=>{if(!v)return '—';if(q.t==='date'){const d=new Date(v+'T12:00:00');return isNaN(d)?v:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}return v};
 function ffReview(){const L=ffList();const box=document.getElementById('ffStep');let sec='',rows='';
