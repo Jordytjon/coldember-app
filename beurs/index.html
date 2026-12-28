@@ -202,7 +202,7 @@ const REIZEN = [
     land: { woestijn: 2, steppe: 1 }, wens: { climax: 1, wildkamperen: 2, landschappen: 1, bijzonder: 2, offgrid: 2 } },
   { id: 'R06', naam: 'Ak-Suu traverse', status: 'hoofd', regio: 'centraal', zwaarte: 3.5, comfort: 2.5, dagen: 12, prijs: 2195,
     land: { bergen: 2, steppe: 2, meren: 2 }, wens: { climax: 2, trektocht: 2, lokaal: 2, bijzonder: 2, offgrid: 2, landschappen: 1 } },
-  { id: 'R07', naam: 'Ember Trail',   status: 'hoofd', regio: 'centraal', zwaarte: 1,   comfort: 2,   dagen: 10, prijs: 795,
+  { id: 'R07', naam: 'Ember Trail',   status: 'hoofd', regio: 'centraal', zwaarte: 1,   comfort: 2,   dagen: 10, prijs: 1195,
     land: { steppe: 2, bergen: 1, meren: 1 }, wens: { wildkamperen: 2, bijzonder: 2, ontspannen: 2 } },
   { id: 'R08', naam: 'West-Mongolië', status: 'hoofd', regio: 'centraal', zwaarte: 3.5, comfort: 2,   dagen: 12, prijs: 2495,
     land: { bergen: 2, steppe: 2, meren: 1 }, wens: { trektocht: 2, wildkamperen: 2, lokaal: 2, bijzonder: 2, offgrid: 2, climax: 1, landschappen: 1 } },
@@ -231,7 +231,7 @@ const MIN_TOON = 40;         /* plek 2 en 3 alleen tonen vanaf 40% */
  *   wens: ['climax', ...],      impact climax trektocht wildkamperen landschappen wildlife water lokaal bijzonder leren offgrid ontspannen
  *   zwaarte: 1-5, comfort: 1-5,
  *   duur: ['a','b','c','d'],    a = korter dan 10 dagen, b = 10-13, c = 14-17, d = langer dan 17
- *   prijs: 1000|2000|3000|4000|99999|0,   0 = weet ik nog niet
+ *   prijs: 1500|2500|3500|99999|0,  (knoppen: tot 1.500, tot 2.500, tot 3.500, meer dan 3.500)   0 = weet ik nog niet
  *   regio: ['afrika', ...]      of ['any'] = maakt niet uit
  * }
  */
@@ -292,7 +292,7 @@ R03:{land:'Pakistan',img:'R03',br:'',t:'Een intense tocht naar het basiskamp van
 R04:{land:'Nepal',img:'R04',br:'c7a93fa957',t:'Beklim een top van meer dan 6.000 meter en bouw mee aan een school in Haripur.'},
 R05:{land:'Kazachstan',img:'R05',br:'88408a7b32',t:'Met de 4x4 en te voet door een landschap dat op Mars lijkt. Je slaapt vooral in de tent.',dagen:'8 of 9 dagen'},
 R06:{land:'Kirgizië',img:'R06',pos:'50% 32%',br:'1b044a12fc',t:'Te paard en te voet door de bergen van Kirgizië, over de pas naar het Ala-Kul-meer.'},
-R07:{land:'Kirgizië',img:'R07',br:'9211855568',t:'Ontdek Kirgizië in je eigen Bukhanka, omgebouwd tot camper. Met vrienden of als stel.',prive:1},
+R07:{land:'Kirgizië',img:'R07',br:'9211855568',t:'Ontdek Kirgizië in je eigen Bukhanka, omgebouwd tot camper. Met vrienden of als stel.',prive:1,pp:' p.p. met z’n tweeën'},
 R08:{land:'Mongolië',img:'R08',br:'6dc62cda7a',t:'Leef mee met de nomaden in het afgelegen Altai-gebergte.'},
 R09:{land:'Guatemala',img:'R09',br:'31e66bf24b',t:'Slaap bij Maya-families, beklim vulkanen en hoor de geschiedenis van de mensen die haar meemaakten.'},
 R12:{land:'Sri Lanka',img:'R12',br:'',t:'Rijd je eigen tuktuk en ontdek te voet de stille kant van Sri Lanka.'},
@@ -321,7 +321,7 @@ const V=[
 {k:'zwaarte',s:1,t:'Hoe zwaar mag het maximaal',i:'zijn?',img:'peak',o:[[1,'Licht','Korte wandelingen'],[2,'Matig','Dagwandelingen'],[3,'Stevig','Meerdaagse trektocht'],[4,'Zwaar','Lange dagen, hoogte'],[5,'Extreem','K2 Basecamp-niveau']]},
 {k:'comfort',s:1,t:'Hoeveel comfort wil je',i:'minimaal?',img:'mang',o:[[1,'Wildernis','Primitief'],[2,'Eenvoudig','Kamperen, yurts'],[3,'Comfortabel','Lodges, eigen sanitair'],[4,'Hoog','Boutique-hotels'],[5,'Luxe','Vijfsterrenresort']]},
 {k:'duur',m:1,t:'Hoe lang wil je',i:'weg?',h:'Meerdere antwoorden mag.',img:'sil',o:[['a','Korter dan 10 dagen'],['b','10 tot 13 dagen'],['c','Ongeveer 2 weken (14 tot 17 dagen)'],['d','Langer dan 17 dagen']]},
-{k:'prijs',c:'v3',t:'Wat is je budget per',i:'persoon?',img:'kili',o:[[1000,'Onder € 1.000'],[2000,'Onder € 2.000'],[3000,'Onder € 3.000'],[4000,'Onder € 4.000'],[99999,'€ 4.000 of meer'],[0,'Weet ik nog niet']]},
+{k:'prijs',c:'v3',t:'Wat is je budget per',i:'persoon?',h:'Voor de reis zelf. Je vlucht komt er meestal nog bij.',img:'kili',o:[[1500,'Tot € 1.500'],[2500,'Tot € 2.500'],[3500,'Tot € 3.500'],[99999,'Meer dan € 3.500'],[0,'Weet ik nog niet']]},
 {k:'regio',m:1,c:'v3',t:'Welke regio trekt',i:'je?',h:'Meerdere antwoorden mag.',img:'nangma',o:[['afrika','Afrika'],['centraal','Centraal-Azië'],['himalaya','Himalaya & Karakoram'],['latam','Latijns-Amerika'],['zuidazie','Zuid-Azië'],['any','Maakt niet uit']]}
 ];
 
@@ -369,7 +369,7 @@ function verder(){if(stap<V.length-1){stap++;vraag()}else uitslag()}
 /* ===== uitslag ===== */
 const deel=t=>onderdelen(t,ant);
 function uitleg(t,k){const s=(a,o)=>{const g=a.filter(x=>o[x]).map(x=>LBL[x]);return g.length?'Gedeeld: '+g.join(', '):'Geen overlap'};
-  return k==='land'?s(ant.land,t.land):k==='wens'?s(ant.wens,t.wens):k==='zwaarte'?`Jij max ${ant.zwaarte}, reis ${komma(t.zwaarte)}`:k==='comfort'?`Jij min ${ant.comfort}, reis ${komma(t.comfort)}`:k==='duur'?(INFO[t.id].dagen||t.dagen+' dagen'):k==='prijs'?`Vanaf ${eur(t.prijs)} p.p.`:REG[t.regio]}
+  return k==='land'?s(ant.land,t.land):k==='wens'?s(ant.wens,t.wens):k==='zwaarte'?`Jij max ${ant.zwaarte}, reis ${komma(t.zwaarte)}`:k==='comfort'?`Jij min ${ant.comfort}, reis ${komma(t.comfort)}`:k==='duur'?(INFO[t.id].dagen||t.dagen+' dagen'):k==='prijs'?`Vanaf ${eur(t.prijs)}${INFO[t.id].pp||' p.p.'}`:REG[t.regio]}
 const komma=n=>String(n).replace('.',',');
 function uitslag(){top_=top3(ant);tel('klaar');if(!top_.length){tel('geen');foto('sil');toon('geen');return}
   tel('m:'+top_[0].naam);kies=0;$('u-w').open=false;bekijk(0);toon('uit')}
@@ -385,7 +385,7 @@ function bekijk(i){kies=i;const t=top_[i],n=INFO[t.id];foto(n.img);
     r.children[0].textContent=NAAM[d.k];r.children[1].firstChild.style.width=(d.g?pc:0)+'%';r.children[2].textContent=d.g?pc+'%':'';r.children[3].textContent=d.g?uitleg(t,d.k):'Telt niet mee';w.appendChild(r)});
   const f=$('k-foto');f.style.backgroundImage=`url(img/${n.img}.jpg)`;f.style.backgroundPosition=n.pos||'50% 50%';$('k-land').textContent=n.land;$('k-naam').textContent=t.naam;
   const e=$('k-feit');e.innerHTML='<span></span><span style="display:inline-flex;gap:8px;align-items:center">Zwaarte </span><span>vanaf <b></b></span><span></span>';
-  e.children[0].textContent=n.dagen||t.dagen+' dagen';e.children[1].appendChild(bollen(t.zwaarte));e.children[2].querySelector('b').textContent=eur(t.prijs)+' p.p.';e.children[3].textContent=REG[t.regio]}
+  e.children[0].textContent=n.dagen||t.dagen+' dagen';e.children[1].appendChild(bollen(t.zwaarte));e.children[2].querySelector('b').textContent=eur(t.prijs)+(n.pp||' p.p.');e.children[3].textContent=REG[t.regio]}
 
 /* ===== aanmelding ===== */
 function lead(naam,mail){const t=top_[0],kort=s=>s.slice(0,250);
