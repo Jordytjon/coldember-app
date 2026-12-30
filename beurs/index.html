@@ -121,6 +121,7 @@ body.isproef .proef{display:block}
 }
 @media (max-height:760px) and (orientation:landscape){.optie{min-height:74px}.veel .optie{min-height:0;padding:10px 38px 10px 14px}.veel .optie b{font-size:16px}.veel .optie small{font-size:14px}.foto{height:130px}.paneel{margin-top:14px}.kaart{padding:16px}.velden input{min-height:50px}h3{margin:12px 4px 8px}.actie{margin-top:8px}.akk{margin-top:10px}}
 @media (prefers-reduced-motion:reduce){.bg{transition:none}}
+.akk.nieuw{margin-top:9px;color:#061C31}.akk.nieuw b{color:#B94E14;font-weight:600}
 </style></head><body>
 <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div><div class="sluier"></div>
 <div class="proef">Proefversie: er wordt nog niets verstuurd</div>
@@ -157,6 +158,7 @@ body.isproef .proef{display:block}
         <div class="velden"><div><label for="f-n">Voornaam</label><input id="f-n" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40"></div>
         <div><label for="f-m">E-mailadres</label><input id="f-m" type="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" maxlength="120"></div></div>
         <label class="akk"><input type="checkbox" id="f-ok"><span>Ja, Cold Ember mag mij het magazine en informatie over expedities mailen. Afmelden kan altijd.</span></label>
+        <label class="akk nieuw"><input type="checkbox" id="f-su"><span><b>Nieuw in de maak: leven bij de Mentawai op Sumatra.</b> Houd mij op de hoogte.</span></label>
         <p class="fout" id="f-f" role="alert"></p>
         <div class="actie"><button class="knop" type="submit">Verstuur <span class="p" aria-hidden="true">→</span></button><button class="tekst" type="button" id="opnieuw">Test opnieuw doen</button></div>
       </form></div>
@@ -205,10 +207,12 @@ const REIZEN = [
     land: { bergen: 2, steppe: 2, meren: 2 }, wens: { climax: 2, trektocht: 2, lokaal: 2, bijzonder: 2, offgrid: 2, landschappen: 1 } },
   { id: 'R07', naam: 'Ember Trail',   status: 'hoofd', regio: 'centraal', zwaarte: 1,   comfort: 2,   dagen: 10, prijs: 1195,
     land: { steppe: 2, bergen: 1, meren: 1 }, wens: { wildkamperen: 2, bijzonder: 2, ontspannen: 2 } },
-  { id: 'R08', naam: 'West-Mongolië', status: 'hoofd', regio: 'centraal', zwaarte: 3.5, comfort: 2,   dagen: 12, prijs: 2495,
+  { id: 'R08', naam: 'West-Mongolië', status: 'hoofd', regio: 'centraal', zwaarte: 3.5, comfort: 2,   dagen: 13, prijs: 2495,
     land: { bergen: 2, steppe: 2, meren: 1 }, wens: { trektocht: 2, wildkamperen: 2, lokaal: 2, bijzonder: 2, offgrid: 2, climax: 1, landschappen: 1 } },
   { id: 'R09', naam: 'Guatemala',     status: 'hoofd', regio: 'latam',    zwaarte: 4,   comfort: 2,   dagen: 15, prijs: 2350, marge: 1,
     land: { bergen: 2, vulkanen: 2, meren: 2, jungle: 1 }, wens: { trektocht: 2, landschappen: 2, lokaal: 2, climax: 2, wildkamperen: 1, offgrid: 1, ontspannen: 1 } },
+  { id: 'R16', naam: 'Sumatra',       status: 'ook',   regio: 'zuidazie', zwaarte: 3.5, comfort: 1.5, dagen: 16, prijs: 0, volgt: 1, /* nog geen prijs: budget telt niet mee */
+    land: { jungle: 2 }, wens: { lokaal: 2, leren: 2, offgrid: 2, trektocht: 2, wildkamperen: 1, wildlife: 1, impact: 1 } },
   { id: 'R12', naam: 'Sri Lanka',     status: 'minder', regio: 'zuidazie', zwaarte: 3,  comfort: 4,   dagen: 15, prijs: 1995,
     land: { jungle: 2, savanne: 2 }, wens: { trektocht: 2, landschappen: 2, wildlife: 2, ontspannen: 2 } },
   { id: 'R14', naam: 'Galápagos',     status: 'minder', regio: 'latam',   zwaarte: 2,   comfort: 4,   dagen: 8,  prijs: 6900,
@@ -252,7 +256,7 @@ function onderdelen(t, a) {
     { k: 'zwaarte', v: lichter < -0.5 ? 0 : lichter < 0 ? 0.5 : lichter <= 1 ? 1 : lichter <= 2 ? 0.75 : 0.5, g: GEWICHT.zwaarte },
     { k: 'comfort', v: tekort <= 0 ? 1 : tekort <= 0.5 ? 0.8 : tekort <= 1 ? 0.4 : 0.2, g: GEWICHT.comfort },
     { k: 'duur', v: gekozen.includes(cat) ? 1 : gekozen.some(x => Math.abs(x - cat) === 1) ? 0.5 : 0, g: GEWICHT.duur },
-    { k: 'prijs', v: t.prijs <= a.prijs ? 1 : t.prijs <= a.prijs * 1.15 ? 0.5 : 0, g: a.prijs === 0 ? 0 : GEWICHT.prijs },
+    { k: 'prijs', v: t.prijs <= a.prijs ? 1 : t.prijs <= a.prijs * 1.15 ? 0.5 : 0, g: a.prijs === 0 || t.volgt ? 0 : GEWICHT.prijs },
     { k: 'regio', v: a.regio.includes(t.regio) ? 1 : 0, g: a.regio.includes('any') ? 0 : GEWICHT.regio }
   ];
 }
@@ -296,10 +300,11 @@ R06:{land:'Kirgizië',img:'R06',pos:'50% 32%',br:'1b044a12fc',t:'Te paard en te 
 R07:{land:'Kirgizië',img:'R07',br:'9211855568',t:'Ontdek Kirgizië in je eigen Bukhanka, omgebouwd tot camper. Met vrienden of als stel.',prive:1,pp:' p.p. met z’n tweeën'},
 R08:{land:'Mongolië',img:'R08',br:'6dc62cda7a',t:'Leef mee met de nomaden in het afgelegen Altai-gebergte.'},
 R09:{land:'Guatemala',img:'R09',br:'31e66bf24b',t:'Slaap bij Maya-families, beklim vulkanen en hoor de geschiedenis van de mensen die haar meemaakten.'},
+R16:{land:'Indonesië',img:'R16',pos:'50% 60%',brl:'https://app.coldember.com/sumatra/brochure.pdf',volgt:1,t:'Leef mee met een Mentawai-familie en trek daarna het oerwoud in, met gidsen die vroeger stroper waren. Nieuw in de maak: prijs en data volgen.'},
 R12:{land:'Sri Lanka',img:'R12',br:'',t:'Rijd je eigen tuktuk en ontdek te voet de stille kant van Sri Lanka.'},
 R14:{land:'Ecuador',img:'sil',br:'',t:'Duik met walvishaaien en help mee aan wetenschappelijk onderzoek.'},
 R15:{land:'Tanzania',img:'sil',br:'',t:'Leer freediven en herstel mee aan het koraal voor de kust van Zanzibar.'}};
-const REG={afrika:'Afrika',centraal:'Centraal-Azië',himalaya:'Himalaya & Karakoram',latam:'Latijns-Amerika',zuidazie:'Zuid-Azië'};
+const REG={afrika:'Afrika',centraal:'Centraal-Azië',himalaya:'Himalaya & Karakoram',latam:'Latijns-Amerika',zuidazie:'Zuid- en Zuidoost-Azië'};
 const LBL={bergen:'bergen',woestijn:'woestijn',jungle:'jungle',vulkanen:'vulkanen',steppe:'steppe',savanne:'savanne',oceaan:'oceaan',meren:'meren & valleien',
 impact:'impact missie',climax:'een climax',trektocht:'meerdaagse trektochten',wildkamperen:'wild kamperen',landschappen:'veel landschappen',wildlife:'wildlife',water:'het water in',lokaal:'lokale bevolking',bijzonder:'bijzondere manier van reizen',leren:'iets nieuws leren',offgrid:'off-the-grid',ontspannen:'tijd om te ontspannen'};
 const NAAM={land:'Landschap',wens:'Wat je zoekt',zwaarte:'Zwaarte',comfort:'Comfort',duur:'Duur',prijs:'Budget',regio:'Regio'};
@@ -323,7 +328,7 @@ const V=[
 {k:'comfort',s:1,t:'Hoeveel comfort wil je',i:'minimaal?',img:'mang',o:[[1,'Wildernis','Primitief'],[2,'Eenvoudig','Kamperen, yurts'],[3,'Comfortabel','Lodges, eigen sanitair'],[4,'Hoog','Boutique-hotels'],[5,'Luxe','Vijfsterrenresort']]},
 {k:'duur',m:1,t:'Hoe lang wil je',i:'weg?',h:'Meerdere antwoorden mag.',img:'sil',o:[['a','Korter dan 10 dagen'],['b','10 tot 13 dagen'],['c','Ongeveer 2 weken (14 tot 17 dagen)'],['d','Langer dan 17 dagen']]},
 {k:'prijs',c:'v3',t:'Wat is je budget per',i:'persoon?',h:'Voor de reis zelf. Je vlucht komt er meestal nog bij.',img:'kili',o:[[1500,'Tot € 1.500'],[2500,'Tot € 2.500'],[3500,'Tot € 3.500'],[99999,'Meer dan € 3.500'],[0,'Weet ik nog niet']]},
-{k:'regio',m:1,c:'v3',t:'Welke regio trekt',i:'je?',h:'Meerdere antwoorden mag.',img:'nangma',o:[['afrika','Afrika'],['centraal','Centraal-Azië'],['himalaya','Himalaya & Karakoram'],['latam','Latijns-Amerika'],['zuidazie','Zuid-Azië'],['any','Maakt niet uit']]}
+{k:'regio',m:1,c:'v3',t:'Welke regio trekt',i:'je?',h:'Meerdere antwoorden mag.',img:'nangma',o:[['afrika','Afrika'],['centraal','Centraal-Azië'],['himalaya','Himalaya & Karakoram'],['latam','Latijns-Amerika'],['zuidazie','Zuid- & Zuidoost-Azië'],['any','Maakt niet uit']]}
 ];
 
 const $=i=>document.getElementById(i), eur=n=>'€ '+n.toLocaleString('nl-NL');
@@ -373,7 +378,7 @@ function uitleg(t,k){const s=(a,o)=>{const g=a.filter(x=>o[x]).map(x=>LBL[x]);re
   return k==='land'?s(ant.land,t.land):k==='wens'?s(ant.wens,t.wens):k==='zwaarte'?`Jij max ${ant.zwaarte}, reis ${komma(t.zwaarte)}`:k==='comfort'?`Jij min ${ant.comfort}, reis ${komma(t.comfort)}`:k==='duur'?(INFO[t.id].dagen||t.dagen+' dagen'):k==='prijs'?`Vanaf ${eur(t.prijs)}${INFO[t.id].pp||' p.p.'}`:REG[t.regio]}
 const komma=n=>String(n).replace('.',',');
 function uitslag(){top_=top3(ant);tel('klaar');if(!top_.length){tel('geen');foto('sil');toon('geen');return}
-  tel('m:'+top_[0].naam);kies=0;$('u-w').open=false;document.querySelectorAll('[data-br]').forEach(e=>e.textContent=top_.filter(t=>INFO[t.id].br).length>1?'brochures':INFO[top_[0].id].br?'brochure':'match');bekijk(0);toon('uit')}
+  tel('m:'+top_[0].naam);kies=0;$('u-w').open=false;document.querySelectorAll('[data-br]').forEach(e=>e.textContent=top_.filter(t=>INFO[t.id].br||INFO[t.id].brl).length>1?'brochures':INFO[top_[0].id].br||INFO[top_[0].id].brl?'brochure':'match');bekijk(0);toon('uit')}
 function bekijk(i){kies=i;const t=top_[i],n=INFO[t.id];foto(n.img);
   $('u-nr').textContent=i?`Jouw match nummer ${i+1}`:t.pct<50?'Komt het dichtst in de buurt':'Jouw beste match';
   $('u-naam').textContent=t.naam+' ';const p=document.createElement('i');p.textContent=t.pct+'% match';$('u-naam').appendChild(p);
@@ -386,15 +391,15 @@ function bekijk(i){kies=i;const t=top_[i],n=INFO[t.id];foto(n.img);
     r.children[0].textContent=NAAM[d.k];r.children[1].firstChild.style.width=(d.g?pc:0)+'%';r.children[2].textContent=d.g?pc+'%':'';r.children[3].textContent=d.g?uitleg(t,d.k):'Telt niet mee';w.appendChild(r)});
   const f=$('k-foto');f.style.backgroundImage=`url(img/${n.img}.jpg)`;f.style.backgroundPosition=n.pos||'50% 50%';$('k-land').textContent=n.land;$('k-naam').textContent=t.naam;
   const e=$('k-feit');e.innerHTML='<span></span><span style="display:inline-flex;gap:8px;align-items:center">Zwaarte </span><span>vanaf <b></b></span><span></span>';
-  e.children[0].textContent=n.dagen||t.dagen+' dagen';e.children[1].appendChild(bollen(t.zwaarte));e.children[2].querySelector('b').textContent=eur(t.prijs)+(n.pp||' p.p.');e.children[3].textContent=REG[t.regio]}
+  e.children[0].textContent=n.dagen||t.dagen+' dagen';e.children[1].appendChild(bollen(t.zwaarte));if(n.volgt)e.children[2].textContent='prijs en data volgen';else e.children[2].querySelector('b').textContent=eur(t.prijs)+(n.pp||' p.p.');e.children[3].textContent=REG[t.regio]}
 
 /* ===== aanmelding ===== */
 function lead(naam,mail){const t=top_[0],kort=s=>s.slice(0,250);
   const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),tijd:new Date().toISOString(),email:mail,voornaam:naam,
   match:`${t.naam} (${INFO[t.id].land})`,matchpct:t.pct+'%',match23:top_.slice(1).map(x=>`${x.naam} ${x.pct}%`).join(' · '),
   uitleg:kort(deel(t).filter(d=>d.g).map(d=>`${NAAM[d.k]} ${Math.round(d.v*100)}%`).join(' · ')),
-  antwoord:kort(`Landschap: ${ant.land.map(x=>LBL[x]).join(', ')} | Doen: ${ant.wens.map(x=>LBL[x]).join(', ')} | Zwaarte max ${ant.zwaarte} | Comfort min ${ant.comfort} | Duur: ${ant.duur.join(',')} | Budget: ${ant.prijs||'onbekend'} | Regio: ${ant.regio.join(',')}`),
-  brochure:INFO[t.id].br?HEYZINE+INFO[t.id].br+'.html':'',bron:'beurs-tablet'};
+  antwoord:kort(`${$('f-su').checked?'Ook interesse in SUMATRA | ':''}Landschap: ${ant.land.map(x=>LBL[x]).join(', ')} | Doen: ${ant.wens.map(x=>LBL[x]).join(', ')} | Zwaarte max ${ant.zwaarte} | Comfort min ${ant.comfort} | Duur: ${ant.duur.join(',')} | Budget: ${ant.prijs||'onbekend'} | Regio: ${ant.regio.join(',')}`),
+  brochure:INFO[t.id].brl||(INFO[t.id].br?HEYZINE+INFO[t.id].br+'.html':''),bron:'beurs-tablet'};
   l.lid=JSON.stringify({email_address:mail,status_if_new:'subscribed',status:'subscribed',merge_fields:{FNAME:naam,MATCH:l.match,MATCHPCT:l.matchpct,MATCH23:l.match23,MATCH2:top_[1]?`${top_[1].naam} (${INFO[top_[1].id].land})`:'',MATCH3:top_[2]?`${top_[2].naam} (${INFO[top_[2].id].land})`:'',UITLEG:l.uitleg,ANTWOORD:l.antwoord,BRON:l.bron,BROCHURE:l.brochure}});
   return l}
 $('f').addEventListener('submit',e=>{e.preventDefault();
@@ -403,7 +408,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
   if(!n)return fout('Vul je voornaam in.','f-n');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(m))return fout('Dit e-mailadres klopt niet helemaal. Kijk het even na.','f-m');
   if(!$('f-ok').checked)return fout('Vink aan dat we je mogen mailen, anders kunnen we niets sturen.','f-ok');
-  bewaar(lead(n,m));tel('lead');stuur();
+  bewaar(lead(n,m));tel('lead');if($('f-su').checked)tel('sumatra');stuur();
   $('d-t').textContent='Dank je, '+n+'!';if(document.activeElement)document.activeElement.blur();
   $('f').reset();$('f-f').textContent='';dankTot=Date.now()+T.dank*1000;toon('dank')});
 
@@ -448,7 +453,7 @@ $('nog-ja').addEventListener('click',()=>{nogTot=0;actief=Date.now();$('nog').cl
 /* stand: 3 seconden op het logo van het startscherm drukken */
 let lp;const los=()=>clearTimeout(lp);$('logo').addEventListener('pointerdown',()=>{lp=setTimeout(()=>{stand();toon('stand');stuur()},3000)});['pointerup','pointerleave','pointercancel'].forEach(t=>$('logo').addEventListener(t,los));
 function stand(){const d=new Date().toLocaleDateString('sv-SE'),x=mem.tel[d]||{},m=Object.keys(x).filter(k=>k.startsWith('m:')).sort((a,b)=>x[b]-x[a]).slice(0,5).map(k=>k.slice(2)+' '+x[k]+'x').join(', ');
-  const r=[['Test begonnen vandaag',x.start||0],['Test afgemaakt',x.klaar||0],['Aanmeldingen',x.lead||0],['Verstuurd naar Mailchimp',x.verstuurd||0],['Wacht nog op verzending',mem.rij.length],['Vaakste match',m||'nog geen']];
+  const r=[['Test begonnen vandaag',x.start||0],['Test afgemaakt',x.klaar||0],['Aanmeldingen',x.lead||0],['Ook interesse in Sumatra',x.sumatra||0],['Verstuurd naar Mailchimp',x.verstuurd||0],['Wacht nog op verzending',mem.rij.length],['Vaakste match',m||'nog geen']];
   $('st').innerHTML='';r.forEach(([a,b])=>{const t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;$('st').append(t,v)});
   const t2=document.createElement('dt'),v2=document.createElement('dd');t2.textContent='Werkt zonder internet';v2.textContent='even kijken';$('st').append(t2,v2);
   (async()=>{try{const c=(await caches.keys()).find(k=>k.startsWith('reistest-')),n=c?(await(await caches.open(c)).keys()).length:0;v2.textContent=n>15&&(await navigator.serviceWorker.getRegistration())?.active?'ja':'nog niet, open de test een keer met internet'}catch(e){v2.textContent='nee, deze browser kan dat niet'}})();
